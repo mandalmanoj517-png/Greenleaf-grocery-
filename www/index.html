@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greenleaf Grocery — Freshness at Your Doorstep</title>
 <link id="siteFavicon" rel="icon" type="image/png" href="file_00000000a87c8211a6afe7bd259f84a2.png">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
 <style>
 :root{
@@ -29,7 +30,6 @@ body{
   min-height:100vh;
 }
 
-/* TOP PROMO STRIP */
 .promo-strip{
   background:linear-gradient(90deg,#104e29 0%,#197a3e 50%,#f37a12 100%);
   color:white;
@@ -40,7 +40,6 @@ body{
   letter-spacing:0.2px;
 }
 
-/* HEADER WITH LOGO */
 header{
   background:linear-gradient(135deg,#0f572d 0%,#18783e 58%,#228e4b 100%);
   color:white;
@@ -104,7 +103,6 @@ header{
   box-shadow:0 4px 12px rgba(0,0,0,0.14);
 }
 
-/* STICKY PILL NAVIGATION */
 nav{
   background:rgba(255,255,255,0.95);
   backdrop-filter:blur(10px);
@@ -202,7 +200,6 @@ input:focus,textarea:focus,select:focus{
   box-shadow:0 0 0 4px rgba(25,122,62,0.14);
 }
 
-/* DELIVERY RADIUS & GOOGLE MAPS BOX */
 .radius-banner{
   background:#eef8f2;
   border:1px solid #b8dec7;
@@ -343,7 +340,6 @@ input:focus,textarea:focus,select:focus{
   background:#fff;
 }
 
-/* SHOP HERO & TOOLBAR */
 .shop-hero{
   background:linear-gradient(120deg,#ffffff 0%,#e9f7ee 68%,#fff2e4 100%);
   border:1px solid var(--border-soft);
@@ -419,7 +415,6 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none}
 
-/* PRODUCT GRID & CARDS */
 .product-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
@@ -566,7 +561,6 @@ input:focus,textarea:focus,select:focus{
 .section-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .inline-logo{height:42px;width:auto;max-width:125px;object-fit:contain;background:#fff;padding:4px 8px;border-radius:8px;border:1px solid #dcebe2}
 
-/* ADMIN SALES STATS GRID */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:10px}
 .stat-card{background:#f4faf6;border:1px solid #cde4d5;border-radius:12px;padding:14px;text-align:center}
 .stat-card.warn{background:#fff8eb;border-color:#f3d19e}
@@ -576,7 +570,6 @@ input:focus,textarea:focus,select:focus{
 .stat-card.danger-card .stat-value{color:#b52b2b}
 .stat-label{font-size:12px;color:#555;font-weight:700;text-transform:uppercase}
 
-/* PRINTABLE BILL STYLES */
 #printBillArea{display:none}
 .bill-box{max-width:520px;margin:0 auto;background:white;padding:22px;border:1px solid #ccc;border-radius:10px;color:#1f2d23}
 .bill-header{text-align:center;border-bottom:2px dashed #176b3a;padding-bottom:12px;margin-bottom:14px}
@@ -726,7 +719,7 @@ input:focus,textarea:focus,select:focus{
       <div id="orderSuccessLogo" class="section-brand-row"></div>
       <h2>Order Confirmation</h2>
       <div id="orderConfirmation"></div>
-      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Print / Share Bill</button>
+      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Download PDF / Print Bill</button>
       <button onclick="showShop()">Continue Shopping</button>
       <button id="viewMyOrdersAfterPlace" class="secondary hidden" onclick="showMyOrders()">View My Orders</button>
     </div>
@@ -843,7 +836,7 @@ input:focus,textarea:focus,select:focus{
 
 </main>
 
-<!-- PRINTABLE BILL CONTAINER -->
+<!-- PRINTABLE BILL FALLBACK CONTAINER -->
 <div id="printBillArea"></div>
 
 <script>
@@ -1423,6 +1416,10 @@ function formatPrice(amount) {
   });
 }
 
+function formatPlainAmount(amount) {
+  return "Rs." + Number(amount || 0).toFixed(2);
+}
+
 function formatDateTime(ts) {
   if (!ts) return "";
   return new Date(Number(ts)).toLocaleString("en-IN", {
@@ -1504,6 +1501,160 @@ function findOrderById(orderId) {
   return null;
 }
 
+function imageElementToDataUrl(imgEl) {
+  try {
+    if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = imgEl.naturalWidth;
+    canvas.height = imgEl.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(imgEl, 0, 0);
+    return canvas.toDataURL("image/png");
+  } catch (_) {
+    return null;
+  }
+}
+
+async function loadLogoDataUrlForPdf() {
+  const domLogo =
+    document.querySelector("#headerLogoWrap img") ||
+    document.querySelector(".site-logo") ||
+    document.querySelector(".inline-logo");
+
+  const fromDom = imageElementToDataUrl(domLogo);
+  if (fromDom) return fromDom;
+
+  if (!LOGO_SRC) return null;
+
+  try {
+    const resp = await fetch(LOGO_SRC);
+    if (resp.ok) {
+      const blob = await resp.blob();
+      const dataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+      });
+      if (dataUrl) return dataUrl;
+    }
+  } catch (_) {}
+
+  return await new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(imageElementToDataUrl(img));
+    img.onerror = () => resolve(null);
+    img.src = LOGO_SRC;
+  });
+}
+
+async function generateBillPdfBase64(order) {
+  const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+  if (!jspdfLib) {
+    throw new Error("jsPDF library load nahi hui. Internet check karein ya page refresh karein.");
+  }
+
+  const doc = new jspdfLib({ unit: "pt", format: "a4" });
+  const items = order.items || [];
+  const computedSubtotal = items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
+  const subtotal = Number(order.subtotal ?? computedSubtotal);
+  const deliveryCharge = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
+  const grandTotal = Number(order.total ?? (subtotal + deliveryCharge));
+
+  const logoDataUrl = await loadLogoDataUrlForPdf();
+  let y = 46;
+
+  if (logoDataUrl) {
+    try {
+      const format = logoDataUrl.includes("image/jpeg") ? "JPEG" : "PNG";
+      doc.addImage(logoDataUrl, format, 40, y - 10, 62, 44);
+    } catch (_) {
+      try {
+        doc.addImage(logoDataUrl, "PNG", 40, y - 10, 62, 44);
+      } catch (_) {}
+    }
+  }
+
+  const textX = logoDataUrl ? 114 : 40;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.setTextColor(17, 92, 49);
+  doc.text("Greenleaf Grocery", textX, y + 6);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(80, 95, 85);
+  doc.text("Order Invoice - Cash on Delivery", textX, y + 22);
+
+  y += 54;
+  doc.setTextColor(25, 35, 28);
+  doc.text(`Order ID: ${String(order.id || "")}`, 40, y);
+  y += 15;
+  doc.text(`Date: ${String(order.date || formatDateTime(order.createdAt) || "")}`, 40, y);
+  y += 15;
+  doc.text(`Status: ${String(order.status || "")}`, 40, y);
+  y += 15;
+  doc.text(`Customer: ${String(order.name || "")} (${String(order.mobile || "")})`, 40, y);
+  y += 15;
+
+  const pinText = order.pincode ? ` - Pin: ${String(order.pincode)}` : "";
+  const addrLines = doc.splitTextToSize(`Address: ${String(order.address || "")}${pinText}`, 510);
+  doc.text(addrLines, 40, y);
+  y += addrLines.length * 14 + 10;
+
+  doc.setFont("helvetica", "bold");
+  doc.text("Item", 40, y);
+  doc.text("Qty", 300, y);
+  doc.text("Rate", 370, y);
+  doc.text("Amount", 465, y);
+  y += 8;
+  doc.setDrawColor(180, 200, 188);
+  doc.line(40, y, 555, y);
+  y += 16;
+
+  doc.setFont("helvetica", "normal");
+  for (const item of items) {
+    const qty = Number(item.qty || 0);
+    const rate = Number(item.price || 0);
+    const amt = rate * qty;
+    const nameWrapped = doc.splitTextToSize(String(item.name || ""), 245);
+    doc.text(nameWrapped, 40, y);
+    doc.text(String(qty), 300, y);
+    doc.text(formatPlainAmount(rate), 370, y);
+    doc.text(formatPlainAmount(amt), 465, y);
+    y += Math.max(nameWrapped.length * 14, 18);
+
+    if (y > 720) {
+      doc.addPage();
+      y = 48;
+    }
+  }
+
+  y += 8;
+  doc.line(40, y, 555, y);
+  y += 18;
+  doc.text(`Subtotal: ${formatPlainAmount(subtotal)}`, 365, y);
+  y += 16;
+  doc.text(`Delivery: ${deliveryCharge === 0 ? "FREE" : formatPlainAmount(deliveryCharge)}`, 365, y);
+  y += 18;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(17, 92, 49);
+  doc.text(`Grand Total: ${formatPlainAmount(grandTotal)}`, 365, y);
+
+  y += 28;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(95, 110, 100);
+  doc.text("Thank you for shopping with Greenleaf Grocery!", 40, y);
+
+  const dataUri = doc.output("datauristring");
+  const commaIdx = dataUri.indexOf(",");
+  return commaIdx >= 0 ? dataUri.slice(commaIdx + 1) : null;
+}
+
 function buildPrintableBillHTML(order) {
   const items = order.items || [];
   const computedSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.qty || 0), 0);
@@ -1514,87 +1665,40 @@ function buildPrintableBillHTML(order) {
   const rowsHtml = items.map(i => {
     const qty = Number(i.qty || 0);
     const rate = Number(i.price || 0);
-    const amount = rate * qty;
     return `
       <tr>
         <td>${escapeHTML(i.name)}</td>
         <td>${qty}</td>
         <td>${formatPrice(rate)}</td>
-        <td>${formatPrice(amount)}</td>
+        <td>${formatPrice(rate * qty)}</td>
       </tr>
     `;
   }).join("");
-
-  const cancelledRow = order.status === "Cancelled" && order.cancelledAt
-    ? `<p><span>Cancelled At:</span> <span>${escapeHTML(formatDateTime(order.cancelledAt))}</span></p>`
-    : "";
-
-  const pinPart = order.pincode ? ` &mdash; Pin: <b>${escapeHTML(order.pincode)}</b>` : "";
-  const gpsPart = (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
-    ? `<p class="small" style="margin:4px 0;"><b>GPS:</b> ${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)}</p>`
-    : "";
 
   return `
     <div class="bill-box">
       <div class="bill-header">
         ${renderLogoImg("bill-logo")}
         <h2>Greenleaf Grocery</h2>
-        <p class="small" style="margin:0;">Tax / Order Invoice &bull; Cash on Delivery</p>
+        <p class="small" style="margin:0;">Order Invoice &bull; Cash on Delivery</p>
       </div>
       <p class="small" style="margin:4px 0;"><b>Order ID:</b> ${escapeHTML(order.id)}</p>
       <p class="small" style="margin:4px 0;"><b>Date:</b> ${escapeHTML(order.date || formatDateTime(order.createdAt))}</p>
-      <p class="small" style="margin:4px 0;"><b>Status:</b> ${escapeHTML(order.status)}</p>
       <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
-      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
-      ${gpsPart}
-
+      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}</p>
       <table class="bill-table">
         <thead>
-          <tr>
-            <th>Item</th>
-            <th>Qty</th>
-            <th>Rate</th>
-            <th>Amount</th>
-          </tr>
+          <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
         </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
+        <tbody>${rowsHtml}</tbody>
       </table>
-
       <div class="bill-totals">
-        <p><span>Items Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
-        <p><span>Delivery Charge:</span> <span>${deliveryCharge === 0 ? "FREE" : formatPrice(deliveryCharge)}</span></p>
-        <p><span>Payment Mode:</span> <span>${escapeHTML(order.payment || "Cash on Delivery")}</span></p>
-        ${cancelledRow}
+        <p><span>Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
+        <p><span>Delivery:</span> <span>${deliveryCharge === 0 ? "FREE" : formatPrice(deliveryCharge)}</span></p>
         <p class="bill-grand"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
       </div>
-      <p class="small" style="text-align:center;margin-top:16px;">Thank you for shopping with Greenleaf Grocery!</p>
     </div>
   `;
-}
-
-function buildBillPlainText(order) {
-  const items = order.items || [];
-  const subtotal = Number(order.subtotal ?? items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0));
-  const delivery = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
-  const total = Number(order.total ?? (subtotal + delivery));
-  const lines = [
-    "GREENLEAF GROCERY - INVOICE",
-    `Order ID: ${order.id}`,
-    `Date: ${order.date || formatDateTime(order.createdAt)}`,
-    `Status: ${order.status}`,
-    `Customer: ${order.name || ""} (${order.mobile || ""})`,
-    `Address: ${order.address || ""}`,
-    "----------------------------",
-    ...items.map(i => `${i.name} x ${i.qty} = ${formatPrice(Number(i.price || 0) * Number(i.qty || 0))}`),
-    "----------------------------",
-    `Subtotal: ${formatPrice(subtotal)}`,
-    `Delivery: ${delivery === 0 ? "FREE" : formatPrice(delivery)}`,
-    `Grand Total: ${formatPrice(total)}`,
-    `Payment: ${order.payment || "Cash on Delivery"}`
-  ];
-  return lines.join("\n");
 }
 
 async function printOrderBill(orderId) {
@@ -1604,39 +1708,51 @@ async function printOrderBill(orderId) {
     return;
   }
 
-  const billHtml = buildPrintableBillHTML(order);
-  const printArea = document.getElementById("printBillArea");
-  printArea.innerHTML = billHtml;
-
+  const fileName = `Greenleaf-Bill-${order.id}.pdf`;
   const cap = window.Capacitor;
   const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
 
-  if (isNative && cap.Plugins && cap.Plugins.Share) {
+  let pdfBase64 = null;
+  try {
+    pdfBase64 = await generateBillPdfBase64(order);
+  } catch (pdfErr) {
+    alert("PDF banane mein error aaya: " + (pdfErr && pdfErr.message ? pdfErr.message : pdfErr));
+    return;
+  }
+
+  if (isNative && pdfBase64 && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
     try {
-      let shareUrl = undefined;
-      if (cap.Plugins.Filesystem) {
-        const fullHtmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bill ${escapeHTML(order.id)}</title><style>body{font-family:sans-serif;padding:16px;color:#1f2d23}.bill-box{max-width:520px;margin:0 auto;border:1px solid #ccc;padding:18px;border-radius:10px}.bill-header{text-align:center;border-bottom:2px dashed #176b3a;padding-bottom:10px;margin-bottom:12px}.bill-logo{max-height:54px;margin:0 auto 6px;display:block}.bill-table{width:100%;border-collapse:collapse;margin:10px 0}.bill-table th,.bill-table td{border-bottom:1px solid #e2e8e4;padding:7px 4px;text-align:left}.bill-table th:last-child,.bill-table td:last-child{text-align:right}.bill-totals p{display:flex;justify-content:space-between;margin:5px 0}.bill-grand{font-size:17px;font-weight:bold;color:#176b3a;border-top:1px solid #bbb;padding-top:8px}</style></head><body>${billHtml}</body></html>`;
-        const base64Data = btoa(unescape(encodeURIComponent(fullHtmlDoc)));
-        const savedFile = await cap.Plugins.Filesystem.writeFile({
-          path: `Greenleaf-Bill-${order.id}.html`,
-          data: base64Data,
-          directory: "CACHE"
-        });
-        shareUrl = savedFile.uri;
-      }
+      const saved = await cap.Plugins.Filesystem.writeFile({
+        path: fileName,
+        data: pdfBase64,
+        directory: "CACHE"
+      });
 
       await cap.Plugins.Share.share({
         title: `Bill - ${order.id}`,
-        text: buildBillPlainText(order),
-        url: shareUrl,
-        dialogTitle: "Print / Share Bill"
+        text: `Greenleaf Grocery Bill (${order.id})`,
+        url: saved.uri,
+        dialogTitle: "Open PDF / Print Bill"
       });
       return;
     } catch (err) {
-      console.warn("Native share bill fallback to print:", err);
+      alert("PDF share/open mein problem aayi: " + (err && err.message ? err.message : err));
+      return;
     }
   }
 
+  if (pdfBase64) {
+    const link = document.createElement("a");
+    link.href = "data:application/pdf;base64," + pdfBase64;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return;
+  }
+
+  const printArea = document.getElementById("printBillArea");
+  printArea.innerHTML = buildPrintableBillHTML(order);
   printArea.style.display = "block";
   window.print();
   setTimeout(() => {
@@ -1732,7 +1848,7 @@ function showCheckout() {
     }
   } else {
     document.getElementById("checkoutLoginHint").innerText =
-      "Tip: Customer Login karne par aapka address aur pin code save rahega aur orders ek jagah track honge (Guest checkout bhi chalu hai).";
+      "Tip: Customer Login karne par aapka address save rahega aur orders ek jagah track honge (Guest checkout bhi chalu hai).";
   }
 
   syncCheckoutMapPreview();
@@ -2304,7 +2420,7 @@ function renderCustomerOrdersList() {
         <ul>${itemsHtml}</ul>
         <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
         <p><b>Total Paid:</b> ${formatPrice(o.total)} (${escapeHTML(o.payment || "Cash on Delivery")})</p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print / Share Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Download PDF / Print Bill</button>
         ${canCancel ? `<button class="danger" onclick="cancelCustomerOrder('${escapeHTML(o.id)}')">Cancel Order</button>` : ""}
       </div>
     `;
@@ -2381,7 +2497,7 @@ async function handleTrackOrder() {
         <p><b>Total:</b> ${formatPrice(order.total)} (${escapeHTML(order.payment || "Cash on Delivery")})</p>
         <p><b>Items:</b></p>
         <ul>${itemsHtml}</ul>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Print / Share Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Download PDF / Print Bill</button>
       </div>
     `;
   } catch (error) {
@@ -2575,7 +2691,7 @@ function renderAdminOrders() {
         <label>Update Status:</label>
         <select onchange="updateOrderStatus('${escapeHTML(o.id)}', this.value)">${options}</select>
         <p>Current status: <b>${escapeHTML(o.status)}</b></p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print / Share Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Download PDF / Print Bill</button>
       </div>
     `;
   }).join("");
