@@ -40,7 +40,7 @@ body{
   letter-spacing:0.2px;
 }
 
-/* EYE-CATCHING HEADER WITH LOGO */
+/* HEADER WITH LOGO */
 header{
   background:linear-gradient(135deg,#0f572d 0%,#18783e 58%,#228e4b 100%);
   color:white;
@@ -93,13 +93,15 @@ header{
   font-size:14px;
 }
 .header-pill{
-  background:rgba(255,255,255,0.14);
-  border:1px solid rgba(255,255,255,0.28);
+  background:linear-gradient(135deg,#fff3e4 0%,#ffe1bf 100%);
+  color:#8f3e00;
+  border:1px solid #ffc78a;
   padding:8px 14px;
   border-radius:999px;
   font-size:12.5px;
-  font-weight:600;
+  font-weight:800;
   white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,0.14);
 }
 
 /* STICKY PILL NAVIGATION */
@@ -200,7 +202,7 @@ input:focus,textarea:focus,select:focus{
   box-shadow:0 0 0 4px rgba(25,122,62,0.14);
 }
 
-/* 5KM DELIVERY RADIUS & PIN CODE + GOOGLE MAPS BOX */
+/* DELIVERY RADIUS & GOOGLE MAPS BOX */
 .radius-banner{
   background:#eef8f2;
   border:1px solid #b8dec7;
@@ -211,7 +213,6 @@ input:focus,textarea:focus,select:focus{
   color:#115c31;
   font-weight:600;
 }
-/* PIN CODE & GOOGLE MAPS DELIVERY BOX */
 .delivery-map-box{
   background:#f6fbf8;
   border:1.5px solid #cce3d5;
@@ -292,7 +293,6 @@ input:focus,textarea:focus,select:focus{
   border:1.5px solid #c6dacd;
   background:#eaf4ee;
 }
-
 .map-picker-wrap iframe{
   width:100%;
   height:215px;
@@ -356,6 +356,22 @@ input:focus,textarea:focus,select:focus{
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+}
+.shop-hero::after{
+  content:"FRESH DAILY";
+  position:absolute;
+  right:-28px;
+  top:14px;
+  transform:rotate(24deg);
+  background:rgba(25,122,62,0.08);
+  color:#115c31;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.8px;
+  padding:4px 36px;
+  pointer-events:none;
 }
 .shop-hero h2{
   margin:0 0 4px;
@@ -375,6 +391,7 @@ input:focus,textarea:focus,select:focus{
   border-radius:999px;
   font-size:12.5px;
   font-weight:700;
+  box-shadow:0 4px 12px rgba(243,122,18,0.16);
 }
 
 .shop-toolbar{
@@ -402,7 +419,7 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none}
 
-/* PRODUCT GRID & EYE-CATCHING CARDS */
+/* PRODUCT GRID & CARDS */
 .product-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
@@ -414,6 +431,7 @@ input:focus,textarea:focus,select:focus{
   border-radius:16px;
   box-shadow:0 6px 18px rgba(20,56,34,0.07);
   border:1px solid #e1efe6;
+  border-top:3px solid #228e4b;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -425,6 +443,20 @@ input:focus,textarea:focus,select:focus{
   transform:translateY(-5px);
   box-shadow:0 14px 26px rgba(18,74,40,0.13);
   border-color:#b8dec7;
+}
+.product::before{
+  content:"FARM FRESH";
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:rgba(17,92,49,0.88);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.7px;
+  padding:3px 8px;
+  border-radius:999px;
+  z-index:2;
 }
 .product img{
   width:100%;
@@ -485,6 +517,11 @@ input:focus,textarea:focus,select:focus{
   margin:0;
   border-radius:10px;
   padding:10px 12px;
+  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
+  box-shadow:0 4px 10px rgba(217,101,4,0.22);
+}
+.product .add-btn:hover{
+  box-shadow:0 6px 14px rgba(217,101,4,0.32);
 }
 
 .cat-tag{
@@ -553,64 +590,11 @@ input:focus,textarea:focus,select:focus{
 
 @media print{
   body{background:white}
-  .promo-strip,header,nav,#userStatusBar,main{display:none !important}
+  .promo-strip,header,nav,#userStatusBar,main,.site-footer{display:none !important}
   #printBillArea{display:block !important;padding:10px}
   .bill-box{max-width:100%;border:none;box-shadow:none;padding:0}
 }
 
-/* EXTRA EYE-CATCHING POLISH */
-.header-pill{
-  background:linear-gradient(135deg,#fff3e4 0%,#ffe1bf 100%);
-  color:#8f3e00;
-  border:1px solid #ffc78a;
-  font-weight:800;
-  box-shadow:0 4px 12px rgba(0,0,0,0.14);
-}
-.shop-hero{
-  position:relative;
-  overflow:hidden;
-}
-.shop-hero::after{
-  content:"FRESH DAILY";
-  position:absolute;
-  right:-28px;
-  top:14px;
-  transform:rotate(24deg);
-  background:rgba(25,122,62,0.08);
-  color:#115c31;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1.8px;
-  padding:4px 36px;
-  pointer-events:none;
-}
-.hero-tag{
-  box-shadow:0 4px 12px rgba(243,122,18,0.16);
-}
-.product{
-  border-top:3px solid #228e4b;
-}
-.product::before{
-  content:"FARM FRESH";
-  position:absolute;
-  top:20px;
-  left:20px;
-  background:rgba(17,92,49,0.88);
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:0.7px;
-  padding:3px 8px;
-  border-radius:999px;
-  z-index:2;
-}
-.product .add-btn{
-  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
-  box-shadow:0 4px 10px rgba(217,101,4,0.22);
-}
-.product .add-btn:hover{
-  box-shadow:0 6px 14px rgba(217,101,4,0.32);
-}
 .site-footer{
   margin-top:36px;
   background:linear-gradient(135deg,#0f572d 0%,#156736 100%);
@@ -742,7 +726,7 @@ input:focus,textarea:focus,select:focus{
       <div id="orderSuccessLogo" class="section-brand-row"></div>
       <h2>Order Confirmation</h2>
       <div id="orderConfirmation"></div>
-      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Print Bill</button>
+      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Print / Share Bill</button>
       <button onclick="showShop()">Continue Shopping</button>
       <button id="viewMyOrdersAfterPlace" class="secondary hidden" onclick="showMyOrders()">View My Orders</button>
     </div>
@@ -867,7 +851,6 @@ const LOGO_SRC = "file_00000000a87c8211a6afe7bd259f84a2.png";
 const FREE_DELIVERY_MIN = 500;
 const DELIVERY_CHARGE = 20;
 let DELIVERY_RADIUS_KM = 5;
-// Default fallback coordinates (Firestore settings/store load hone par live values se update ho jayenge)
 let STORE_LAT = 23.5204;
 let STORE_LNG = 87.3119;
 let STORE_ADDRESS = "";
@@ -955,7 +938,7 @@ async function saveStoreLocationSettings() {
   try {
     await window.firebaseSaveStoreLocation({ lat, lng, radiusKm, address });
     window.setStoreLocationFromFirebase({ lat, lng, radiusKm, address });
-    if (msg) msg.innerText = "Store location live update ho gayi hai! Ab HTML code badalne ki zaroorat nahi.";
+    if (msg) msg.innerText = "Store location live update ho gayi hai!";
   } catch (err) {
     if (msg) msg.innerText = "Save failed: " + err.message;
   } finally {
@@ -998,7 +981,6 @@ let customerAuthMode = "login";
 let unsubscribeCustomerOrders = null;
 let unsubscribeAdminOrders = null;
 
-// 5KM HAVERSINE DISTANCE & RADIUS HELPERS
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const R = 6371;
@@ -1068,7 +1050,6 @@ async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
   return evaluateDeliveryRadius(null, null, sourceLabel);
 }
 
-// PIN CODE + GPS + GOOGLE MAPS DELIVERY HELPERS
 function setPinStatusMessage(msg, type = "") {
   const el = document.getElementById("pinLocationStatus");
   if (!el) return;
@@ -1148,40 +1129,6 @@ function syncCheckoutMapPreview() {
   return gmapUrl;
 }
 
-let pincodeAutoTimer = null;
-let lastManualPin = "";
-
-function handlePincodeInput() {
-  const pinEl = document.getElementById("customerPincode");
-  if (!pinEl) return;
-  const cleanPin = pinEl.value.replace(/\D/g, "").slice(0, 6);
-  pinEl.value = cleanPin;
-  lastManualPin = cleanPin;
-
-  const latEl = document.getElementById("deliveryLat");
-  const lngEl = document.getElementById("deliveryLng");
-  const distEl = document.getElementById("deliveryDistanceKm");
-  const flagEl = document.getElementById("deliveryWithinRadius");
-  const areaHidden = document.getElementById("deliveryAreaInfo");
-  const placeBtn = document.getElementById("placeOrderBtn");
-
-  if (latEl) latEl.value = "";
-  if (lngEl) lngEl.value = "";
-  if (distEl) distEl.value = "";
-  if (flagEl) flagEl.value = "unknown";
-  if (areaHidden) areaHidden.value = "";
-  if (placeBtn) placeBtn.disabled = false;
-
-  syncCheckoutMapPreview();
-
-  if (pincodeAutoTimer) clearTimeout(pincodeAutoTimer);
-  if (/^[1-9][0-9]{5}$/.test(cleanPin)) {
-    pincodeAutoTimer = setTimeout(() => {
-      lookupPincodeAndCenterMap(cleanPin);
-    }, 350);
-  }
-}
-
 let addressAutoLocateTimer = null;
 
 function handleAddressChange() {
@@ -1200,61 +1147,6 @@ function handleAddressChange() {
         await geocodeQueryToRadius(`${addrVal}, India`, "Address");
       }
     }, 800);
-  }
-}
-
-async function lookupPincodeAndCenterMap(explicitPin) {
-  const pinEl = document.getElementById("customerPincode");
-  const pin = String(explicitPin || pinEl?.value || "").replace(/\D/g, "").slice(0, 6);
-  const addrEl = document.getElementById("customerAddress");
-  const areaHidden = document.getElementById("deliveryAreaInfo");
-
-  if (!/^[1-9][0-9]{5}$/.test(pin)) {
-    setPinStatusMessage("Kripya sahi 6-digit Pin Code daalein.", "err");
-    return;
-  }
-
-  if (lastManualPin && pin !== lastManualPin && pinEl) {
-    pinEl.value = lastManualPin;
-    return;
-  }
-
-  setPinStatusMessage(`Pin Code <b>${escapeHTML(pin)}</b> verify ho raha hai...`, "");
-
-  try {
-    const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
-    const data = await res.json();
-
-    if (Array.isArray(data) && data[0]?.Status === "Success" && data[0]?.PostOffice?.length) {
-      const po = data[0].PostOffice[0];
-      const areaSummary = `${po.Name}, ${po.District}, ${po.State} - ${pin}`;
-      if (areaHidden) areaHidden.value = areaSummary;
-      if (addrEl && !addrEl.value.trim()) {
-        addrEl.placeholder = `House/Flat No., Street, Landmark (${po.Name}, ${po.District})`;
-      }
-      setPinStatusMessage(
-        `&#128205; Area mila: <b>${escapeHTML(po.Name)}, ${escapeHTML(po.District)} (${escapeHTML(po.State)})</b> &bull; Pin: <b>${escapeHTML(pin)}</b>. Map update ho raha hai...`,
-        ""
-      );
-      syncCheckoutMapPreview();
-      const customAddr = (addrEl?.value || "").trim();
-      const queryToUse = customAddr
-        ? `${customAddr}, ${po.Name}, ${po.District}, ${po.State}, ${pin}, India`
-        : `${po.Name}, ${po.District}, ${po.State}, ${pin}, India`;
-      const geoRes = await geocodeQueryToRadius(queryToUse, `${po.Name}, ${po.District}`);
-      if (!geoRes || !geoRes.checked) {
-        setPinStatusMessage(
-          `&#9989; Pin <b>${escapeHTML(pin)}</b> verified: <b>${escapeHTML(po.Name)}, ${escapeHTML(po.District)}, ${escapeHTML(po.State)}</b>. Aap apna poora address likh kar order place kar sakte hain.`,
-          "ok"
-        );
-      }
-    } else {
-      if (areaHidden) areaHidden.value = `Pin Code ${pin}`;
-      syncCheckoutMapPreview();
-      await geocodeQueryToRadius(`${pin}, India`, `Pin ${pin}`);
-    }
-  } catch (_) {
-    syncCheckoutMapPreview();
   }
 }
 
@@ -1317,7 +1209,7 @@ function acquireBestPosition(timeoutMs = 12000) {
             finish(bestPos, null);
           }
         },
-        (err) => {
+        () => {
           if (!bestPos) {
             navigator.geolocation.getCurrentPosition(
               (p) => finish(p, null),
@@ -1491,7 +1383,7 @@ function handleProductImageFile(input) {
       const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
       const approxBytes = compressedDataUrl.length;
       if (approxBytes > 750000) {
-        alert("Image size thoda bada ho gaya hai (Firestore 1MB limit ke kareeb). Kripya chhoti photo ya image URL use karein.");
+        alert("Image size thoda bada ho gaya hai. Kripya chhoti photo ya image URL use karein.");
         input.value = "";
         return;
       }
@@ -1558,7 +1450,6 @@ function renderSummaryHTML(subtotal) {
   `;
 }
 
-// ADMIN SALES STATS
 function renderAdminSalesStats() {
   const container = document.getElementById("adminSalesStats");
   if (!container) return;
@@ -1602,7 +1493,6 @@ function renderAdminSalesStats() {
   `;
 }
 
-// BILL PRINTING LOGIC
 function findOrderById(orderId) {
   const idStr = String(orderId);
   if (lastPlacedOrder && String(lastPlacedOrder.id) === idStr) return lastPlacedOrder;
@@ -1614,13 +1504,7 @@ function findOrderById(orderId) {
   return null;
 }
 
-function printOrderBill(orderId) {
-  const order = findOrderById(orderId);
-  if (!order) {
-    alert("Bill details nahi mil paye.");
-    return;
-  }
-
+function buildPrintableBillHTML(order) {
   const items = order.items || [];
   const computedSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.qty || 0), 0);
   const subtotal = Number(order.subtotal ?? computedSubtotal);
@@ -1650,7 +1534,7 @@ function printOrderBill(orderId) {
     ? `<p class="small" style="margin:4px 0;"><b>GPS:</b> ${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)}</p>`
     : "";
 
-  document.getElementById("printBillArea").innerHTML = `
+  return `
     <div class="bill-box">
       <div class="bill-header">
         ${renderLogoImg("bill-logo")}
@@ -1688,8 +1572,76 @@ function printOrderBill(orderId) {
       <p class="small" style="text-align:center;margin-top:16px;">Thank you for shopping with Greenleaf Grocery!</p>
     </div>
   `;
+}
 
+function buildBillPlainText(order) {
+  const items = order.items || [];
+  const subtotal = Number(order.subtotal ?? items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0));
+  const delivery = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
+  const total = Number(order.total ?? (subtotal + delivery));
+  const lines = [
+    "GREENLEAF GROCERY - INVOICE",
+    `Order ID: ${order.id}`,
+    `Date: ${order.date || formatDateTime(order.createdAt)}`,
+    `Status: ${order.status}`,
+    `Customer: ${order.name || ""} (${order.mobile || ""})`,
+    `Address: ${order.address || ""}`,
+    "----------------------------",
+    ...items.map(i => `${i.name} x ${i.qty} = ${formatPrice(Number(i.price || 0) * Number(i.qty || 0))}`),
+    "----------------------------",
+    `Subtotal: ${formatPrice(subtotal)}`,
+    `Delivery: ${delivery === 0 ? "FREE" : formatPrice(delivery)}`,
+    `Grand Total: ${formatPrice(total)}`,
+    `Payment: ${order.payment || "Cash on Delivery"}`
+  ];
+  return lines.join("\n");
+}
+
+async function printOrderBill(orderId) {
+  const order = findOrderById(orderId);
+  if (!order) {
+    alert("Bill details nahi mil paye.");
+    return;
+  }
+
+  const billHtml = buildPrintableBillHTML(order);
+  const printArea = document.getElementById("printBillArea");
+  printArea.innerHTML = billHtml;
+
+  const cap = window.Capacitor;
+  const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+
+  if (isNative && cap.Plugins && cap.Plugins.Share) {
+    try {
+      let shareUrl = undefined;
+      if (cap.Plugins.Filesystem) {
+        const fullHtmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bill ${escapeHTML(order.id)}</title><style>body{font-family:sans-serif;padding:16px;color:#1f2d23}.bill-box{max-width:520px;margin:0 auto;border:1px solid #ccc;padding:18px;border-radius:10px}.bill-header{text-align:center;border-bottom:2px dashed #176b3a;padding-bottom:10px;margin-bottom:12px}.bill-logo{max-height:54px;margin:0 auto 6px;display:block}.bill-table{width:100%;border-collapse:collapse;margin:10px 0}.bill-table th,.bill-table td{border-bottom:1px solid #e2e8e4;padding:7px 4px;text-align:left}.bill-table th:last-child,.bill-table td:last-child{text-align:right}.bill-totals p{display:flex;justify-content:space-between;margin:5px 0}.bill-grand{font-size:17px;font-weight:bold;color:#176b3a;border-top:1px solid #bbb;padding-top:8px}</style></head><body>${billHtml}</body></html>`;
+        const base64Data = btoa(unescape(encodeURIComponent(fullHtmlDoc)));
+        const savedFile = await cap.Plugins.Filesystem.writeFile({
+          path: `Greenleaf-Bill-${order.id}.html`,
+          data: base64Data,
+          directory: "CACHE"
+        });
+        shareUrl = savedFile.uri;
+      }
+
+      await cap.Plugins.Share.share({
+        title: `Bill - ${order.id}`,
+        text: buildBillPlainText(order),
+        url: shareUrl,
+        dialogTitle: "Print / Share Bill"
+      });
+      return;
+    } catch (err) {
+      console.warn("Native share bill fallback to print:", err);
+    }
+  }
+
+  printArea.style.display = "block";
   window.print();
+  setTimeout(() => {
+    printArea.style.display = "";
+  }, 600);
 }
 
 function printConfirmedOrder() {
@@ -1818,7 +1770,6 @@ function showMyOrders() {
   startCustomerOrdersLive();
 }
 
-// CUSTOMER AUTH UI
 function showCustomerAuth() {
   hideAll();
   switchCustomerAuthMode("login");
@@ -1874,7 +1825,6 @@ async function submitCustomerAuth() {
   }
 }
 
-// ADMIN AUTH UI
 function showAdminLogin() {
   hideAll();
   document.getElementById("adminLogin").classList.remove("hidden");
@@ -1973,7 +1923,6 @@ function syncAuthUI(userProfile) {
   }
 }
 
-// CART LOGIC
 function addToCart(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p || Number(p.stock) <= 0) {
@@ -2026,7 +1975,6 @@ function updateCartCount() {
   document.getElementById("cartCount").innerText = totalQty;
 }
 
-// CATEGORY FILTER, STOCK FILTER & RENDER PRODUCTS
 function selectCategory(cat) {
   selectedCategory = cat;
   renderCategoryBar();
@@ -2118,7 +2066,6 @@ function renderProducts() {
   }).join("");
 }
 
-// RENDER CART
 function renderCart() {
   sanitizeCartAgainstProducts();
   const cartProducts = products.filter(p => Number(cart[p.id] || 0) > 0);
@@ -2153,7 +2100,6 @@ function renderCart() {
   document.getElementById("cartSummary").innerHTML = renderSummaryHTML(subtotal);
 }
 
-// PLACE ORDER
 async function placeOrder() {
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
@@ -2269,7 +2215,6 @@ async function placeOrder() {
   }
 }
 
-// STATUS PROGRESS BAR HELPER
 function renderStatusStepper(status) {
   if (status === "Cancelled") {
     return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
@@ -2286,7 +2231,6 @@ function renderStatusStepper(status) {
   `;
 }
 
-// ORDER STATUS FILTER & CUSTOMER MY ORDERS
 function selectOrderStatusFilter(status) {
   selectedOrderStatusFilter = status;
   renderOrderStatusFilterBar();
@@ -2360,7 +2304,7 @@ function renderCustomerOrdersList() {
         <ul>${itemsHtml}</ul>
         <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
         <p><b>Total Paid:</b> ${formatPrice(o.total)} (${escapeHTML(o.payment || "Cash on Delivery")})</p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print / Share Bill</button>
         ${canCancel ? `<button class="danger" onclick="cancelCustomerOrder('${escapeHTML(o.id)}')">Cancel Order</button>` : ""}
       </div>
     `;
@@ -2395,7 +2339,6 @@ async function refreshCustomerOrders() {
   startCustomerOrdersLive();
 }
 
-// PUBLIC ORDER TRACKING
 async function handleTrackOrder() {
   const orderId = document.getElementById("trackOrderId").value.trim();
   const mobile = document.getElementById("trackMobile").value.trim();
@@ -2438,7 +2381,7 @@ async function handleTrackOrder() {
         <p><b>Total:</b> ${formatPrice(order.total)} (${escapeHTML(order.payment || "Cash on Delivery")})</p>
         <p><b>Items:</b></p>
         <ul>${itemsHtml}</ul>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Print Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Print / Share Bill</button>
       </div>
     `;
   } catch (error) {
@@ -2446,7 +2389,6 @@ async function handleTrackOrder() {
   }
 }
 
-// ADMIN PRODUCTS CRUD
 async function saveProduct() {
   if (!currentUser || !currentUser.isAdmin) return;
 
@@ -2572,7 +2514,6 @@ function renderAdminProducts() {
   `).join("");
 }
 
-// ADMIN ORDERS
 function startAdminOrdersLive() {
   if (!currentUser || !currentUser.isAdmin) return;
   document.getElementById("adminOrders").innerText = "Loading orders...";
@@ -2634,7 +2575,7 @@ function renderAdminOrders() {
         <label>Update Status:</label>
         <select onchange="updateOrderStatus('${escapeHTML(o.id)}', this.value)">${options}</select>
         <p>Current status: <b>${escapeHTML(o.status)}</b></p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print Bill</button>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print / Share Bill</button>
       </div>
     `;
   }).join("");
@@ -2739,7 +2680,6 @@ window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address
   await updateDoc(doc(db, "users", String(uid)), { name, mobile, address, pincode: pincode || "" });
 };
 
-// PRODUCTS CRUD + REAL-TIME LISTENER
 window.loadFirebaseProducts = async function() {
   const snap = await getDocs(collection(db, "products"));
   const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2766,7 +2706,6 @@ window.firebaseDeleteProduct = async function(id) {
   await deleteDoc(doc(db, "products", String(id)));
 };
 
-// CREATE ORDER WITH ATOMIC STOCK DEDUCTION & DELIVERY CHARGE
 window.firebaseCreateOrder = async function({
   name,
   mobile,
@@ -2852,7 +2791,6 @@ window.firebaseCreateOrder = async function({
   });
 };
 
-// CUSTOMER MY ORDERS (LIVE)
 window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
   const q = query(collection(db, "orders"), where("userId", "==", uid));
   return onSnapshot(
@@ -2869,7 +2807,6 @@ window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
   );
 };
 
-// CANCEL CUSTOMER ORDER & RESTORE STOCK
 window.firebaseCancelCustomerOrder = async function(orderId, uid) {
   const orderRef = doc(db, "orders", String(orderId));
 
@@ -2911,7 +2848,6 @@ window.firebaseCancelCustomerOrder = async function(orderId, uid) {
   });
 };
 
-// PUBLIC ORDER TRACKING
 window.firebaseGetOrderForTracking = async function(orderId, mobile) {
   const snap = await getDoc(doc(db, "orders", orderId.trim()));
   if (!snap.exists()) return null;
@@ -2920,7 +2856,6 @@ window.firebaseGetOrderForTracking = async function(orderId, mobile) {
   return { id: snap.id, ...data };
 };
 
-// ADMIN ORDERS (LIVE)
 window.firebaseSubscribeAllOrders = function(onData, onError) {
   return onSnapshot(
     collection(db, "orders"),
@@ -2984,7 +2919,6 @@ window.firebaseUpdateOrderStatus = async function(orderId, status) {
   });
 };
 
-// STORE LOCATION SETTINGS (Firestore: settings/store)
 const storeSettingsRef = doc(db, "settings", "store");
 
 window.firebaseSaveStoreLocation = async function({ lat, lng, radiusKm, address }) {
@@ -3005,7 +2939,6 @@ onSnapshot(storeSettingsRef, (snap) => {
   console.warn("Store settings listener error:", err);
 });
 
-// AUTH STATE LISTENER
 window.loadFirebaseProducts().catch((err) => console.error("Initial product load error:", err));
 
 onAuthStateChanged(auth, async (user) => {
