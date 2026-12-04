@@ -11,7 +11,6 @@
 :root{
   --green-dark:#115c31;
   --green-main:#197a3e;
-  --green-leaf:#5eb01e;
   --green-soft:#e8f6ed;
   --orange-accent:#f37a12;
   --orange-soft:#fff2e5;
@@ -37,7 +36,6 @@ body{
   padding:7px 14px;
   font-size:12.5px;
   font-weight:600;
-  letter-spacing:0.2px;
 }
 
 header{
@@ -71,7 +69,6 @@ header{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  flex-shrink:0;
 }
 .site-logo{
   height:70px;
@@ -80,17 +77,8 @@ header{
   object-fit:contain;
   display:block;
 }
-.header-copy h1{
-  margin:0 0 4px;
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:0.2px;
-}
-.header-copy p{
-  margin:0;
-  opacity:0.95;
-  font-size:14px;
-}
+.header-copy h1{margin:0 0 4px;font-size:27px;font-weight:800}
+.header-copy p{margin:0;opacity:0.95;font-size:14px}
 .header-pill{
   background:linear-gradient(135deg,#fff3e4 0%,#ffe1bf 100%);
   color:#8f3e00;
@@ -100,7 +88,6 @@ header{
   font-size:12.5px;
   font-weight:800;
   white-space:nowrap;
-  box-shadow:0 4px 12px rgba(0,0,0,0.14);
 }
 
 nav{
@@ -117,17 +104,9 @@ nav{
   top:0;
   z-index:25;
 }
-nav button{
-  border-radius:999px;
-  padding:8px 15px;
-  font-size:13.5px;
-}
+nav button{border-radius:999px;padding:8px 15px;font-size:13.5px}
 
-main{
-  max-width:1040px;
-  margin:22px auto 36px;
-  padding:0 14px;
-}
+main{max-width:1040px;margin:22px auto 36px;padding:0 14px}
 
 button{
   border:0;
@@ -141,41 +120,11 @@ button{
   font-weight:600;
   transition:transform 0.14s ease,box-shadow 0.16s ease,filter 0.15s ease;
 }
-button:hover{
-  filter:brightness(1.06);
-  transform:translateY(-1px);
-  box-shadow:0 5px 12px rgba(18,94,47,0.24);
-}
-button:active{transform:translateY(0)}
-button:disabled{
-  background:#a5b4aa;
-  cursor:not-allowed;
-  transform:none;
-  box-shadow:none;
-  filter:none;
-}
-button.secondary{
-  background:linear-gradient(135deg,#2c6382 0%,#1f4961 100%);
-}
-button.accent{
-  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
-}
-button.ghost-pill{
-  background:white;
-  color:var(--green-dark);
-  border:1.5px solid #b9d9c5;
-  box-shadow:none;
-}
-button.ghost-pill:hover{
-  background:var(--green-soft);
-  border-color:var(--green-main);
-}
-button.active-pill{
-  background:linear-gradient(135deg,#197a3e 0%,#10562b 100%);
-  color:white;
-  border:1.5px solid #197a3e;
-  box-shadow:0 4px 10px rgba(25,122,62,0.22);
-}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:disabled{background:#a5b4aa;cursor:not-allowed;transform:none;filter:none}
+button.secondary{background:linear-gradient(135deg,#2c6382 0%,#1f4961 100%)}
+button.ghost-pill{background:white;color:var(--green-dark);border:1.5px solid #b9d9c5}
+button.active-pill{background:linear-gradient(135deg,#197a3e 0%,#10562b 100%);color:white;border:1.5px solid #197a3e}
 
 input,textarea,select{
   padding:11px 14px;
@@ -188,11 +137,6 @@ input,textarea,select{
   font-size:14px;
   background:#fff;
   color:var(--text-dark);
-  transition:border-color 0.15s ease,box-shadow 0.15s ease;
-}
-input[type="file"]{
-  padding:8px 10px;
-  background:#f7fbf8;
 }
 input:focus,textarea:focus,select:focus{
   outline:none;
@@ -218,25 +162,9 @@ input:focus,textarea:focus,select:focus{
   max-width:460px;
   margin:10px 0 14px;
 }
-.delivery-map-box label.box-title{
-  display:block;
-  font-size:13.5px;
-  font-weight:700;
-  color:var(--green-dark);
-  margin-bottom:6px;
-}
-.map-btn-row{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:8px;
-}
-.map-btn-row button{
-  margin:0;
-  font-size:13px;
-  padding:9px 13px;
-}
+.delivery-map-box label.box-title{display:block;font-size:13.5px;font-weight:700;color:var(--green-dark);margin-bottom:6px}
+.map-btn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.map-btn-row button{margin:0;font-size:13px;padding:9px 13px}
 .gmap-link-btn{
   display:inline-flex;
   align-items:center;
@@ -249,11 +177,6 @@ input:focus,textarea:focus,select:focus{
   text-decoration:none;
   font-size:13px;
   font-weight:700;
-  transition:background 0.15s ease,border-color 0.15s ease;
-}
-.gmap-link-btn:hover{
-  background:#e8f6ed;
-  border-color:#197a3e;
 }
 .pin-status-badge{
   margin-top:8px;
@@ -265,37 +188,11 @@ input:focus,textarea:focus,select:focus{
   border:1px solid #d5e8dc;
   color:var(--text-muted);
 }
-.pin-status-badge.ok{
-  background:#e8f6ed;
-  border-color:#9ed0b0;
-  color:#135b31;
-  font-weight:600;
-}
-.pin-status-badge.warn{
-  background:#fff8eb;
-  border-color:#f3d19e;
-  color:#9c5900;
-  font-weight:600;
-}
-.pin-status-badge.err{
-  background:#fdeaea;
-  border-color:#f5c2c2;
-  color:#a82020;
-  font-weight:600;
-}
-.map-picker-wrap{
-  margin-top:10px;
-  border-radius:12px;
-  overflow:hidden;
-  border:1.5px solid #c6dacd;
-  background:#eaf4ee;
-}
-.map-picker-wrap iframe{
-  width:100%;
-  height:215px;
-  border:0;
-  display:block;
-}
+.pin-status-badge.ok{background:#e8f6ed;border-color:#9ed0b0;color:#135b31;font-weight:600}
+.pin-status-badge.warn{background:#fff8eb;border-color:#f3d19e;color:#9c5900;font-weight:600}
+.pin-status-badge.err{background:#fdeaea;border-color:#f5c2c2;color:#a82020;font-weight:600}
+.map-picker-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1.5px solid #c6dacd;background:#eaf4ee}
+.map-picker-wrap iframe{width:100%;height:215px;border:0;display:block}
 .order-map-link{
   display:inline-flex;
   align-items:center;
@@ -310,9 +207,6 @@ input:focus,textarea:focus,select:focus{
   font-size:13px;
   text-decoration:none;
 }
-.order-map-link:hover{
-  background:#d6efe0;
-}
 
 .img-upload-box{
   background:#f6fbf8;
@@ -322,13 +216,7 @@ input:focus,textarea:focus,select:focus{
   max-width:440px;
   margin:8px 0 12px;
 }
-.img-upload-box label.upload-title{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  color:var(--green-dark);
-  margin-bottom:4px;
-}
+.img-upload-box label.upload-title{display:block;font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:4px}
 #productImagePreview{
   display:none;
   width:136px;
@@ -352,33 +240,9 @@ input:focus,textarea:focus,select:focus{
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  position:relative;
-  overflow:hidden;
 }
-.shop-hero::after{
-  content:"FRESH DAILY";
-  position:absolute;
-  right:-28px;
-  top:14px;
-  transform:rotate(24deg);
-  background:rgba(25,122,62,0.08);
-  color:#115c31;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1.8px;
-  padding:4px 36px;
-  pointer-events:none;
-}
-.shop-hero h2{
-  margin:0 0 4px;
-  font-size:22px;
-  color:var(--green-dark);
-}
-.shop-hero p{
-  margin:0;
-  font-size:13.5px;
-  color:var(--text-muted);
-}
+.shop-hero h2{margin:0 0 4px;font-size:22px;color:var(--green-dark)}
+.shop-hero p{margin:0;font-size:13.5px;color:var(--text-muted)}
 .hero-tag{
   background:var(--orange-soft);
   color:#b85200;
@@ -387,23 +251,10 @@ input:focus,textarea:focus,select:focus{
   border-radius:999px;
   font-size:12.5px;
   font-weight:700;
-  box-shadow:0 4px 12px rgba(243,122,18,0.16);
 }
 
-.shop-toolbar{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.shop-toolbar input{
-  margin:0;
-  flex:1 1 260px;
-  max-width:460px;
-  border-radius:999px;
-  padding:11px 18px;
-}
+.shop-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.shop-toolbar input{margin:0;flex:1 1 260px;max-width:460px;border-radius:999px;padding:11px 18px}
 
 .panel{
   background:white;
@@ -415,11 +266,7 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none}
 
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
-  gap:16px;
-}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
 .product{
   background:white;
   padding:14px;
@@ -430,37 +277,10 @@ input:focus,textarea:focus,select:focus{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s ease;
-  position:relative;
-  overflow:hidden;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
 }
-.product:hover{
-  transform:translateY(-5px);
-  box-shadow:0 14px 26px rgba(18,74,40,0.13);
-  border-color:#b8dec7;
-}
-.product::before{
-  content:"FARM FRESH";
-  position:absolute;
-  top:20px;
-  left:20px;
-  background:rgba(17,92,49,0.88);
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:0.7px;
-  padding:3px 8px;
-  border-radius:999px;
-  z-index:2;
-}
-.product img{
-  width:100%;
-  height:136px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-bottom:10px;
-  background:#f1f7f3;
-}
+.product:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(18,74,40,0.12)}
+.product img{width:100%;height:136px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#f1f7f3}
 .product-placeholder{
   width:100%;
   height:112px;
@@ -476,48 +296,14 @@ input:focus,textarea:focus,select:focus{
   color:var(--green-dark);
 }
 .product-placeholder .ph-icon{font-size:28px;line-height:1}
-.product-placeholder .ph-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)}
-
-.product-meta-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  flex-wrap:wrap;
-  margin-bottom:4px;
-}
-.product h3{
-  margin:4px 0 6px;
-  font-size:17px;
-  color:#18291e;
-  text-transform:capitalize;
-}
-.price{
-  font-size:20px;
-  font-weight:800;
-  color:var(--green-dark);
-  margin:4px 0;
-}
-.stock-text{
-  font-size:12.5px;
-  font-weight:600;
-  margin:4px 0 10px;
-}
+.product-placeholder .ph-cat{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted)}
+.product h3{margin:4px 0 6px;font-size:17px;color:#18291e;text-transform:capitalize}
+.price{font-size:20px;font-weight:800;color:var(--green-dark);margin:4px 0}
+.stock-text{font-size:12.5px;font-weight:600;margin:4px 0 10px}
 .stock-ok{color:#1b733e}
 .stock-low{color:#c96500}
 .stock-out{color:#b52b2b}
-
-.product .add-btn{
-  width:100%;
-  margin:0;
-  border-radius:10px;
-  padding:10px 12px;
-  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
-  box-shadow:0 4px 10px rgba(217,101,4,0.22);
-}
-.product .add-btn:hover{
-  box-shadow:0 6px 14px rgba(217,101,4,0.32);
-}
+.product .add-btn{width:100%;margin:0;background:linear-gradient(135deg,#f58216 0%,#d96504 100%)}
 
 .cat-tag{
   display:inline-block;
@@ -529,17 +315,8 @@ input:focus,textarea:focus,select:focus{
   padding:3px 9px;
   border-radius:999px;
 }
-.cat-bar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin:10px 0 16px;
-}
-.cat-bar button{
-  border-radius:999px;
-  padding:7px 14px;
-  font-size:13px;
-}
+.cat-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.cat-bar button{border-radius:999px;padding:7px 14px;font-size:13px}
 
 .danger{background:linear-gradient(135deg,#c93434 0%,#9e2121 100%)}
 .small{font-size:13px;color:var(--text-muted)}
@@ -569,24 +346,6 @@ input:focus,textarea:focus,select:focus{
 .stat-card.warn .stat-value{color:#a86400}
 .stat-card.danger-card .stat-value{color:#b52b2b}
 .stat-label{font-size:12px;color:#555;font-weight:700;text-transform:uppercase}
-
-#printBillArea{display:none}
-.bill-box{max-width:520px;margin:0 auto;background:white;padding:22px;border:1px solid #ccc;border-radius:10px;color:#1f2d23}
-.bill-header{text-align:center;border-bottom:2px dashed #176b3a;padding-bottom:12px;margin-bottom:14px}
-.bill-logo{height:60px;width:auto;max-width:170px;object-fit:contain;margin:0 auto 6px;display:block}
-.bill-header h2{margin:0 0 4px;color:#176b3a}
-.bill-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-.bill-table th,.bill-table td{border-bottom:1px solid #e2e8e4;padding:8px 6px;text-align:left}
-.bill-table th:last-child,.bill-table td:last-child{text-align:right}
-.bill-totals p{margin:6px 0;display:flex;justify-content:space-between;font-size:14px}
-.bill-totals .bill-grand{font-size:17px;font-weight:bold;color:#176b3a;border-top:1px solid #bbb;padding-top:8px;margin-top:8px}
-
-@media print{
-  body{background:white}
-  .promo-strip,header,nav,#userStatusBar,main,.site-footer{display:none !important}
-  #printBillArea{display:block !important;padding:10px}
-  .bill-box{max-width:100%;border:none;box-shadow:none;padding:0}
-}
 
 .site-footer{
   margin-top:36px;
@@ -676,7 +435,7 @@ input:focus,textarea:focus,select:focus{
         <div class="radius-banner" id="deliveryRadiusInfo">
           &#128666; Delivery Radius: <b>5 km</b> from Greenleaf Grocery Store
         </div>
-        <label class="box-title">Direct Customer GPS Location (Bina Pin Code Ke)</label>
+        <label class="box-title">Direct Customer GPS Location</label>
 
         <div class="map-btn-row">
           <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
@@ -695,7 +454,7 @@ input:focus,textarea:focus,select:focus{
           <iframe id="checkoutMapFrame" title="Customer Live Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&z=5&output=embed"></iframe>
         </div>
 
-        <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark ya extra address details (optional agar GPS address aa gaya hai)" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
+        <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark ya extra address details" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
 
         <input type="hidden" id="customerPincode" value="">
         <input type="hidden" id="deliveryLat">
@@ -719,7 +478,7 @@ input:focus,textarea:focus,select:focus{
       <div id="orderSuccessLogo" class="section-brand-row"></div>
       <h2>Order Confirmation</h2>
       <div id="orderConfirmation"></div>
-      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Download PDF / Print Bill</button>
+      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">View PDF Bill</button>
       <button onclick="showShop()">Continue Shopping</button>
       <button id="viewMyOrdersAfterPlace" class="secondary hidden" onclick="showMyOrders()">View My Orders</button>
     </div>
@@ -729,7 +488,6 @@ input:focus,textarea:focus,select:focus{
   <section id="myOrders" class="hidden">
     <div class="panel">
       <h2>My Orders &amp; Live Status</h2>
-      <p class="small">Live status updates active hain (kisi bhi status change par screen apne aap update hogi).</p>
       <div id="orderStatusFilterBar" class="cat-bar"></div>
       <button class="secondary" onclick="refreshCustomerOrders()">Refresh Now</button>
       <div id="customerOrdersList" style="margin-top:12px;">Loading your orders...</div>
@@ -740,7 +498,6 @@ input:focus,textarea:focus,select:focus{
   <section id="trackOrder" class="hidden">
     <div class="panel">
       <h2>Track Order Status</h2>
-      <p class="small">Apni Order ID aur registered 10-digit mobile number daalein.</p>
       <input id="trackOrderId" placeholder="Order ID (e.g. GL1733150000000)">
       <input id="trackMobile" placeholder="10-digit mobile number" maxlength="10">
       <button onclick="handleTrackOrder()">Check Status</button>
@@ -766,7 +523,6 @@ input:focus,textarea:focus,select:focus{
   <!-- ADMIN LOGIN SECTION -->
   <section id="adminLogin" class="hidden panel">
     <h2>Admin Login</h2>
-    <p class="small">Firebase Authentication mein bane Admin account se login karein.</p>
     <input id="adminEmail" type="email" placeholder="Admin Email">
     <input id="adminPassword" type="password" placeholder="Admin Password">
     <button id="adminLoginSubmitBtn" onclick="loginAdmin()">Login as Admin</button>
@@ -784,8 +540,7 @@ input:focus,textarea:focus,select:focus{
     </div>
 
     <div class="panel" id="adminStoreLocationPanel">
-      <h2>Store Location &amp; Delivery Radius (Live Firestore)</h2>
-      <p class="small">Yahan save karne par HTML code badle bina store ki location aur delivery radius live update ho jayegi.</p>
+      <h2>Store Location &amp; Delivery Radius</h2>
       <input id="storeLatInput" type="number" step="any" placeholder="Store Latitude (e.g. 23.5204)">
       <input id="storeLngInput" type="number" step="any" placeholder="Store Longitude (e.g. 87.3119)">
       <input id="storeRadiusInput" type="number" min="0.5" step="0.5" placeholder="Delivery Radius in km (e.g. 5)">
@@ -813,9 +568,8 @@ input:focus,textarea:focus,select:focus{
       <input id="productStock" type="number" min="0" step="1" placeholder="Stock quantity">
 
       <div class="img-upload-box">
-        <label class="upload-title" for="productImageFile">Direct Image Upload (Computer / Phone se)</label>
+        <label class="upload-title" for="productImageFile">Direct Image Upload</label>
         <input id="productImageFile" type="file" accept="image/*" onchange="handleProductImageFile(this)">
-        <p class="small" style="margin:4px 0;">Photo select karte hi automatically compress hokar neeche URL/data box mein set ho jayegi.</p>
         <input id="productImage" placeholder="Ya Product Image URL paste karein (optional)" oninput="syncImagePreviewFromInput()">
         <img id="productImagePreview" alt="Product Image Preview">
       </div>
@@ -823,7 +577,6 @@ input:focus,textarea:focus,select:focus{
       <button id="saveProductButton" onclick="saveProduct()">Save Product</button>
       <button class="secondary" onclick="clearForm()">Clear</button>
       <p id="productMessage" class="small"></p>
-
       <div id="adminProducts"></div>
     </div>
 
@@ -836,9 +589,6 @@ input:focus,textarea:focus,select:focus{
 
 </main>
 
-<!-- PRINTABLE BILL FALLBACK CONTAINER -->
-<div id="printBillArea"></div>
-
 <script>
 const LOGO_SRC = "file_00000000a87c8211a6afe7bd259f84a2.png";
 const FREE_DELIVERY_MIN = 500;
@@ -848,6 +598,315 @@ let STORE_LAT = 23.5204;
 let STORE_LNG = 87.3119;
 let STORE_ADDRESS = "";
 
+let products = [];
+let selectedCategory = "All";
+let onlyInStock = false;
+let selectedOrderStatusFilter = "All";
+let cart = JSON.parse(localStorage.getItem("glCart")) || {};
+let adminOrders = [];
+let customerOrders = [];
+let trackedOrder = null;
+let lastPlacedOrder = null;
+let editingId = null;
+let currentUser = null;
+let customerAuthMode = "login";
+let uploadedProductImageData = "";
+let unsubscribeCustomerOrders = null;
+let unsubscribeAdminOrders = null;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function formatPrice(amount) {
+  return Number(amount || 0).toLocaleString("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  });
+}
+
+function formatPlainAmount(amount) {
+  return "Rs." + Number(amount || 0).toFixed(2);
+}
+
+function formatDateTime(ts) {
+  if (!ts) return "";
+  return new Date(Number(ts)).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function calculateDeliveryCharge(subtotal) {
+  if (subtotal <= 0) return 0;
+  return subtotal < FREE_DELIVERY_MIN ? DELIVERY_CHARGE : 0;
+}
+
+function renderSummaryHTML(subtotal) {
+  const delivery = calculateDeliveryCharge(subtotal);
+  const grandTotal = subtotal + delivery;
+  const deliveryLabel = subtotal <= 0
+    ? formatPrice(0)
+    : (delivery === 0 ? `<b style="color:#176b3a;">FREE</b>` : formatPrice(delivery));
+  return `
+    <p><span>Items Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
+    <p><span>Delivery Charge:</span> <span>${deliveryLabel}</span></p>
+    <p class="grand-total"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
+  `;
+}
+
+function renderLogoImg(className = "site-logo") {
+  return `<img src="${escapeHTML(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="${escapeHTML(className)}" onerror="this.style.display='none'">`;
+}
+
+function applyLogoEverywhere() {
+  const favicon = document.getElementById("siteFavicon");
+  if (favicon) favicon.href = LOGO_SRC;
+  const headerWrap = document.getElementById("headerLogoWrap");
+  if (headerWrap) headerWrap.innerHTML = renderLogoImg("site-logo");
+  const successLogo = document.getElementById("orderSuccessLogo");
+  if (successLogo) successLogo.innerHTML = renderLogoImg("inline-logo");
+  const adminLogo = document.getElementById("adminBrandLogo");
+  if (adminLogo) adminLogo.innerHTML = renderLogoImg("inline-logo");
+}
+
+function imageElementToDataUrl(imgEl) {
+  try {
+    if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = imgEl.naturalWidth;
+    canvas.height = imgEl.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(imgEl, 0, 0);
+    return canvas.toDataURL("image/png");
+  } catch (_) {
+    return null;
+  }
+}
+
+async function loadLogoDataUrlForPdf() {
+  const domLogo =
+    document.querySelector("#headerLogoWrap img") ||
+    document.querySelector(".site-logo") ||
+    document.querySelector(".inline-logo");
+  const fromDom = imageElementToDataUrl(domLogo);
+  if (fromDom) return fromDom;
+
+  if (!LOGO_SRC) return null;
+  try {
+    const resp = await fetch(LOGO_SRC);
+    if (resp.ok) {
+      const blob = await resp.blob();
+      const dataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+      });
+      if (dataUrl) return dataUrl;
+    }
+  } catch (_) {}
+
+  return await new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(imageElementToDataUrl(img));
+    img.onerror = () => resolve(null);
+    img.src = LOGO_SRC;
+  });
+}
+
+function findOrderById(orderId) {
+  const idStr = String(orderId);
+  if (lastPlacedOrder && String(lastPlacedOrder.id) === idStr) return lastPlacedOrder;
+  if (trackedOrder && String(trackedOrder.id) === idStr) return trackedOrder;
+  return customerOrders.find(o => String(o.id) === idStr) || adminOrders.find(o => String(o.id) === idStr) || null;
+}
+
+async function generateBillPdfBase64(order) {
+  const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+  if (!jspdfLib) {
+    throw new Error("jsPDF library load nahi hui. Internet check karein ya page refresh karein.");
+  }
+
+  const doc = new jspdfLib({ unit: "pt", format: "a4" });
+  const items = order.items || [];
+  const computedSubtotal = items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
+  const subtotal = Number(order.subtotal ?? computedSubtotal);
+  const deliveryCharge = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
+  const grandTotal = Number(order.total ?? (subtotal + deliveryCharge));
+
+  const logoDataUrl = await loadLogoDataUrlForPdf();
+  let y = 46;
+
+  if (logoDataUrl) {
+    try {
+      const format = logoDataUrl.includes("image/jpeg") ? "JPEG" : "PNG";
+      doc.addImage(logoDataUrl, format, 40, y - 10, 62, 44);
+    } catch (_) {
+      try { doc.addImage(logoDataUrl, "PNG", 40, y - 10, 62, 44); } catch (_) {}
+    }
+  }
+
+  const textX = logoDataUrl ? 114 : 40;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.setTextColor(17, 92, 49);
+  doc.text("Greenleaf Grocery", textX, y + 6);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(80, 95, 85);
+  doc.text("Order Invoice - Cash on Delivery", textX, y + 22);
+
+  y += 54;
+  doc.setTextColor(25, 35, 28);
+  doc.text(`Order ID: ${String(order.id || "")}`, 40, y);
+  y += 15;
+  doc.text(`Date: ${String(order.date || formatDateTime(order.createdAt) || "")}`, 40, y);
+  y += 15;
+  doc.text(`Status: ${String(order.status || "")}`, 40, y);
+  y += 15;
+  doc.text(`Customer: ${String(order.name || "")} (${String(order.mobile || "")})`, 40, y);
+  y += 15;
+
+  const addrLines = doc.splitTextToSize(`Address: ${String(order.address || "")}`, 510);
+  doc.text(addrLines, 40, y);
+  y += addrLines.length * 14 + 10;
+
+  doc.setFont("helvetica", "bold");
+  doc.text("Item", 40, y);
+  doc.text("Qty", 300, y);
+  doc.text("Rate", 370, y);
+  doc.text("Amount", 465, y);
+  y += 8;
+  doc.line(40, y, 555, y);
+  y += 16;
+
+  doc.setFont("helvetica", "normal");
+  for (const item of items) {
+    const qty = Number(item.qty || 0);
+    const rate = Number(item.price || 0);
+    const amt = rate * qty;
+    const nameWrapped = doc.splitTextToSize(String(item.name || ""), 245);
+    doc.text(nameWrapped, 40, y);
+    doc.text(String(qty), 300, y);
+    doc.text(formatPlainAmount(rate), 370, y);
+    doc.text(formatPlainAmount(amt), 465, y);
+    y += Math.max(nameWrapped.length * 14, 18);
+    if (y > 720) {
+      doc.addPage();
+      y = 48;
+    }
+  }
+
+  y += 8;
+  doc.line(40, y, 555, y);
+  y += 18;
+  doc.text(`Subtotal: ${formatPlainAmount(subtotal)}`, 365, y);
+  y += 16;
+  doc.text(`Delivery: ${deliveryCharge === 0 ? "FREE" : formatPlainAmount(deliveryCharge)}`, 365, y);
+  y += 18;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(17, 92, 49);
+  doc.text(`Grand Total: ${formatPlainAmount(grandTotal)}`, 365, y);
+
+  const dataUri = doc.output("datauristring");
+  const commaIdx = dataUri.indexOf(",");
+  return commaIdx >= 0 ? dataUri.slice(commaIdx + 1) : null;
+}
+
+function base64ToBlobUrl(base64, mimeType = "application/pdf") {
+  const byteChars = atob(base64);
+  const byteNumbers = new Array(byteChars.length);
+  for (let i = 0; i < byteChars.length; i++) {
+    byteNumbers[i] = byteChars.charCodeAt(i);
+  }
+  const blob = new Blob([new Uint8Array(byteNumbers)], { type: mimeType });
+  return URL.createObjectURL(blob);
+}
+
+async function printOrderBill(orderId) {
+  const order = findOrderById(orderId);
+  if (!order) {
+    alert("Bill details nahi mil paye.");
+    return;
+  }
+
+  const fileName = `Greenleaf-Bill-${order.id}.pdf`;
+  const cap = window.Capacitor;
+  const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+
+  let pdfBase64 = null;
+  try {
+    pdfBase64 = await generateBillPdfBase64(order);
+  } catch (pdfErr) {
+    alert("PDF banane mein error aaya: " + (pdfErr && pdfErr.message ? pdfErr.message : pdfErr));
+    return;
+  }
+
+  if (!pdfBase64) {
+    alert("PDF generate nahi ho paya.");
+    return;
+  }
+
+  if (!isNative) {
+    const blobUrl = base64ToBlobUrl(pdfBase64, "application/pdf");
+    const win = window.open(blobUrl, "_blank");
+    if (!win) {
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    return;
+  }
+
+  try {
+    const fs = cap.Plugins && cap.Plugins.Filesystem;
+    if (!fs) {
+      alert("Filesystem plugin available nahi hai.");
+      return;
+    }
+
+    await fs.writeFile({
+      path: fileName,
+      data: pdfBase64,
+      directory: "CACHE"
+    });
+
+    const uriObj = typeof fs.getUri === "function"
+      ? await fs.getUri({ path: fileName, directory: "CACHE" })
+      : null;
+    const fileUri = uriObj && uriObj.uri ? uriObj.uri : null;
+
+    if (fileUri && typeof window.open === "function") {
+      window.open(fileUri, "_system");
+      return;
+    }
+
+    if (cap.Plugins && cap.Plugins.Share && fileUri) {
+      await cap.Plugins.Share.share({
+        title: `Bill - ${order.id}`,
+        url: fileUri,
+        dialogTitle: "Open PDF Bill"
+      });
+    }
+  } catch (err) {
+    alert("PDF open karne mein problem aayi: " + (err && err.message ? err.message : err));
+  }
+}
+
+function printConfirmedOrder() {
+  if (lastPlacedOrder && lastPlacedOrder.id) {
+    printOrderBill(lastPlacedOrder.id);
+  }
+}
+
 function refreshStoreRadiusLabels() {
   const banner = document.getElementById("deliveryRadiusInfo");
   if (banner) {
@@ -856,7 +915,7 @@ function refreshStoreRadiusLabels() {
   }
   const summaryEl = document.getElementById("activeStoreLocationSummary");
   if (summaryEl) {
-    summaryEl.innerHTML = `Active Store Coordinates: <b>${escapeHTML(STORE_LAT)}, ${escapeHTML(STORE_LNG)}</b> &bull; Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b>${STORE_ADDRESS ? ` &bull; Address: <b>${escapeHTML(STORE_ADDRESS)}</b>` : ""}`;
+    summaryEl.innerHTML = `Active Store Coordinates: <b>${escapeHTML(STORE_LAT)}, ${escapeHTML(STORE_LNG)}</b> &bull; Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b>`;
   }
 }
 
@@ -885,10 +944,8 @@ function detectStoreCurrentLocation() {
     (pos) => {
       const lat = Number(pos.coords.latitude.toFixed(6));
       const lng = Number(pos.coords.longitude.toFixed(6));
-      const latInp = document.getElementById("storeLatInput");
-      const lngInp = document.getElementById("storeLngInput");
-      if (latInp) latInp.value = lat;
-      if (lngInp) lngInp.value = lng;
+      document.getElementById("storeLatInput").value = lat;
+      document.getElementById("storeLngInput").value = lng;
       if (msg) msg.innerText = `GPS coordinates set (${lat}, ${lng}). Ab 'Save Store Location' par click karein.`;
       if (btn) btn.disabled = false;
     },
@@ -903,39 +960,25 @@ function detectStoreCurrentLocation() {
 async function saveStoreLocationSettings() {
   const msg = document.getElementById("storeLocationMsg");
   const btn = document.getElementById("saveStoreLocationBtn");
-  if (!currentUser || !currentUser.isAdmin) {
-    if (msg) msg.innerText = "Pehle Admin account se login karein.";
-    return;
-  }
-  if (typeof window.firebaseSaveStoreLocation !== "function") {
-    if (msg) msg.innerText = "Firebase abhi load ho raha hai, 2 second baad dobara click karein.";
-    return;
-  }
+  if (!currentUser || !currentUser.isAdmin) return;
   const lat = Number(document.getElementById("storeLatInput").value);
   const lng = Number(document.getElementById("storeLngInput").value);
   const radiusKm = Number(document.getElementById("storeRadiusInput").value);
   const address = (document.getElementById("storeAddressInput").value || "").trim();
-
-  if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-    alert("Sahi Latitude (-90 se 90) aur Longitude (-180 se 180) daalein.");
+  if (isNaN(lat) || isNaN(lng) || isNaN(radiusKm) || radiusKm <= 0) {
+    alert("Sahi values daalein.");
     return;
   }
-  if (isNaN(radiusKm) || radiusKm <= 0) {
-    alert("Sahi delivery radius (km mein) daalein.");
-    return;
-  }
-
-  if (btn) btn.disabled = true;
-  if (msg) msg.innerText = "Store location save ho rahi hai...";
-
+  btn.disabled = true;
+  msg.innerText = "Saving...";
   try {
     await window.firebaseSaveStoreLocation({ lat, lng, radiusKm, address });
     window.setStoreLocationFromFirebase({ lat, lng, radiusKm, address });
-    if (msg) msg.innerText = "Store location live update ho gayi hai!";
+    msg.innerText = "Store location updated!";
   } catch (err) {
-    if (msg) msg.innerText = "Save failed: " + err.message;
+    msg.innerText = "Save failed: " + err.message;
   } finally {
-    if (btn) btn.disabled = false;
+    btn.disabled = false;
   }
 }
 
@@ -943,104 +986,18 @@ window.setStoreLocationFromFirebase = function(cfg) {
   if (!cfg) return;
   if (cfg.lat != null && !isNaN(Number(cfg.lat))) STORE_LAT = Number(cfg.lat);
   if (cfg.lng != null && !isNaN(Number(cfg.lng))) STORE_LNG = Number(cfg.lng);
-  if (cfg.radiusKm != null && !isNaN(Number(cfg.radiusKm)) && Number(cfg.radiusKm) > 0) {
-    DELIVERY_RADIUS_KM = Number(cfg.radiusKm);
-  }
-  if (typeof cfg.address === "string") {
-    STORE_ADDRESS = cfg.address.trim();
-  }
+  if (cfg.radiusKm != null && !isNaN(Number(cfg.radiusKm)) && Number(cfg.radiusKm) > 0) DELIVERY_RADIUS_KM = Number(cfg.radiusKm);
+  if (typeof cfg.address === "string") STORE_ADDRESS = cfg.address.trim();
   refreshStoreRadiusLabels();
-  const curLat = document.getElementById("deliveryLat")?.value.trim();
-  const curLng = document.getElementById("deliveryLng")?.value.trim();
-  if (curLat && curLng) {
-    evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
-  }
 };
-
-let products = [];
-let selectedCategory = "All";
-let onlyInStock = false;
-let selectedOrderStatusFilter = "All";
-let cart = JSON.parse(localStorage.getItem("glCart")) || {};
-let adminOrders = [];
-let customerOrders = [];
-let trackedOrder = null;
-let lastPlacedOrder = null;
-let editingId = null;
-
-let currentUser = null;
-let customerAuthMode = "login";
-
-let unsubscribeCustomerOrders = null;
-let unsubscribeAdminOrders = null;
 
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const R = 6371;
   const dLat = toRad(Number(lat2) - Number(lat1));
   const dLon = toRad(Number(lon2) - Number(lon1));
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(Number(lat1))) *
-      Math.cos(toRad(Number(lat2))) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Number((R * c).toFixed(2));
-}
-
-function evaluateDeliveryRadius(lat, lng, sourceLabel = "Location") {
-  const distEl = document.getElementById("deliveryDistanceKm");
-  const flagEl = document.getElementById("deliveryWithinRadius");
-  const placeBtn = document.getElementById("placeOrderBtn");
-
-  if (lat === "" || lng === "" || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
-    if (distEl) distEl.value = "";
-    if (flagEl) flagEl.value = "unknown";
-    if (placeBtn) placeBtn.disabled = false;
-    return { checked: false, allowed: true, distanceKm: null };
-  }
-
-  const distanceKm = calculateDistanceKm(STORE_LAT, STORE_LNG, Number(lat), Number(lng));
-  const allowed = distanceKm <= DELIVERY_RADIUS_KM;
-
-  if (distEl) distEl.value = String(distanceKm);
-  if (flagEl) flagEl.value = allowed ? "true" : "false";
-  if (placeBtn) placeBtn.disabled = !allowed;
-
-  if (allowed) {
-    setPinStatusMessage(
-      `&#9989; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai (${DELIVERY_RADIUS_KM} km radius ke andar — Delivery Available).`,
-      "ok"
-    );
-  } else {
-    setPinStatusMessage(
-      `&#10060; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai. Hum sirf <b>${DELIVERY_RADIUS_KM} km</b> radius ke andar delivery karte hain.`,
-      "err"
-    );
-  }
-
-  return { checked: true, allowed, distanceKm };
-}
-
-async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
-  if (!queryStr) return;
-  try {
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=${encodeURIComponent(queryStr)}`;
-    const resp = await fetch(url);
-    const results = await resp.json();
-    if (Array.isArray(results) && results.length > 0) {
-      const foundLat = Number(results[0].lat).toFixed(6);
-      const foundLng = Number(results[0].lon).toFixed(6);
-      const latEl = document.getElementById("deliveryLat");
-      const lngEl = document.getElementById("deliveryLng");
-      if (latEl) latEl.value = foundLat;
-      if (lngEl) lngEl.value = foundLng;
-      syncCheckoutMapPreview();
-      return evaluateDeliveryRadius(foundLat, foundLng, `${sourceLabel} (${foundLat}, ${foundLng})`);
-    }
-  } catch (_) {}
-  return evaluateDeliveryRadius(null, null, sourceLabel);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(Number(lat1))) * Math.cos(toRad(Number(lat2))) * Math.sin(dLon / 2) ** 2;
+  return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2));
 }
 
 function setPinStatusMessage(msg, type = "") {
@@ -1048,6 +1005,30 @@ function setPinStatusMessage(msg, type = "") {
   if (!el) return;
   el.className = "pin-status-badge" + (type ? ` ${type}` : "");
   el.innerHTML = msg;
+}
+
+function evaluateDeliveryRadius(lat, lng, sourceLabel = "Location") {
+  const distEl = document.getElementById("deliveryDistanceKm");
+  const flagEl = document.getElementById("deliveryWithinRadius");
+  const placeBtn = document.getElementById("placeOrderBtn");
+  if (lat === "" || lng === "" || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
+    if (distEl) distEl.value = "";
+    if (flagEl) flagEl.value = "unknown";
+    if (placeBtn) placeBtn.disabled = false;
+    return { checked: false, allowed: true, distanceKm: null };
+  }
+  const distanceKm = calculateDistanceKm(STORE_LAT, STORE_LNG, Number(lat), Number(lng));
+  const allowed = distanceKm <= DELIVERY_RADIUS_KM;
+  if (distEl) distEl.value = String(distanceKm);
+  if (flagEl) flagEl.value = allowed ? "true" : "false";
+  if (placeBtn) placeBtn.disabled = !allowed;
+  setPinStatusMessage(
+    allowed
+      ? `&#9989; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai (${DELIVERY_RADIUS_KM} km ke andar).`
+      : `&#10060; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai. Delivery sirf <b>${DELIVERY_RADIUS_KM} km</b> ke andar hoti hai.`,
+    allowed ? "ok" : "err"
+  );
+  return { checked: true, allowed, distanceKm };
 }
 
 function buildGoogleMapsSearchUrl(queryText) {
@@ -1058,169 +1039,51 @@ function buildGoogleMapsCoordsUrl(lat, lng) {
   return `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}`;
 }
 
-function buildEmbedMapUrl(queryOrCoords, zoom = 15) {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(queryOrCoords)}&z=${zoom}&output=embed`;
-}
-
 function getOrderGoogleMapsUrl(order) {
   if (!order) return "https://www.google.com/maps";
-  if (order.mapUrl && /^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(order.mapUrl)) {
-    return order.mapUrl;
-  }
+  if (order.mapUrl && /^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(order.mapUrl)) return order.mapUrl;
   if (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "") {
     return buildGoogleMapsCoordsUrl(order.locationLat, order.locationLng);
   }
   const combined = [order.address, order.areaInfo, order.pincode].filter(Boolean).join(", ");
-  if (combined) {
-    return buildGoogleMapsSearchUrl(combined);
-  }
-  return "https://www.google.com/maps";
+  return combined ? buildGoogleMapsSearchUrl(combined) : "https://www.google.com/maps";
 }
 
-function renderOrderMapLinkHTML(order, label = "Track / Open in Google Maps") {
+function renderOrderMapLinkHTML(order, label = "Open in Google Maps") {
   const url = getOrderGoogleMapsUrl(order);
-  const coordsText = (order && order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
-    ? ` <span class="small">(${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)})</span>`
-    : "";
-  return `<a class="order-map-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">&#128506; ${escapeHTML(label)}</a>${coordsText}`;
+  return `<a class="order-map-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">&#128506; ${escapeHTML(label)}</a>`;
 }
 
 function syncCheckoutMapPreview() {
-  const pin = (document.getElementById("customerPincode")?.value || "").trim();
   const addr = (document.getElementById("customerAddress")?.value || "").trim();
   const lat = (document.getElementById("deliveryLat")?.value || "").trim();
   const lng = (document.getElementById("deliveryLng")?.value || "").trim();
-  const areaInfo = (document.getElementById("deliveryAreaInfo")?.value || "").trim();
-
   let gmapUrl = "https://www.google.com/maps";
   let embedQuery = "India";
   let zoom = 5;
-
   if (lat && lng) {
     gmapUrl = buildGoogleMapsCoordsUrl(lat, lng);
     embedQuery = `${lat},${lng}`;
     zoom = 16;
-  } else if (addr || pin || areaInfo) {
-    const queryStr = [addr, areaInfo, pin].filter(Boolean).join(", ");
-    gmapUrl = buildGoogleMapsSearchUrl(queryStr);
-    embedQuery = queryStr;
-    zoom = pin ? 14 : 15;
+  } else if (addr) {
+    gmapUrl = buildGoogleMapsSearchUrl(addr);
+    embedQuery = addr;
+    zoom = 15;
   }
-
   const linkEl = document.getElementById("checkoutGmapLink");
   const hiddenUrlEl = document.getElementById("deliveryMapUrl");
   const frameEl = document.getElementById("checkoutMapFrame");
-
   if (linkEl) linkEl.href = gmapUrl;
   if (hiddenUrlEl) hiddenUrlEl.value = gmapUrl;
   if (frameEl) {
-    const nextSrc = buildEmbedMapUrl(embedQuery, zoom);
-    if (frameEl.src !== nextSrc) {
-      frameEl.src = nextSrc;
-    }
+    const nextSrc = `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&z=${zoom}&output=embed`;
+    if (frameEl.src !== nextSrc) frameEl.src = nextSrc;
   }
   return gmapUrl;
 }
 
-let addressAutoLocateTimer = null;
-
 function handleAddressChange() {
-  const addrEl = document.getElementById("customerAddress");
-  if (!addrEl) return;
-  const addrVal = addrEl.value.trim();
-
   syncCheckoutMapPreview();
-
-  if (addressAutoLocateTimer) clearTimeout(addressAutoLocateTimer);
-  if (addrVal.length >= 6) {
-    addressAutoLocateTimer = setTimeout(async () => {
-      const curLat = document.getElementById("deliveryLat")?.value.trim();
-      const curLng = document.getElementById("deliveryLng")?.value.trim();
-      if (!curLat || !curLng) {
-        await geocodeQueryToRadius(`${addrVal}, India`, "Address");
-      }
-    }, 800);
-  }
-}
-
-function acquireBestPosition(timeoutMs = 12000) {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolocation not supported"));
-      return;
-    }
-
-    let bestPos = null;
-    let settled = false;
-    let watchId = null;
-
-    const finish = (pos, err) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (watchId !== null && navigator.geolocation.clearWatch) {
-        navigator.geolocation.clearWatch(watchId);
-      }
-      if (pos) resolve(pos);
-      else reject(err || new Error("Unable to fetch location"));
-    };
-
-    const timer = setTimeout(() => {
-      if (bestPos) {
-        finish(bestPos, null);
-      } else {
-        navigator.geolocation.getCurrentPosition(
-          (p) => finish(p, null),
-          (e) => finish(null, e),
-          { enableHighAccuracy: false, timeout: 6000, maximumAge: 0 }
-        );
-      }
-    }, timeoutMs);
-
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        const acc = Number(p.coords.accuracy || 999999);
-        if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
-          bestPos = p;
-        }
-        if (acc <= 100) {
-          finish(bestPos, null);
-        }
-      },
-      () => {},
-      { enableHighAccuracy: true, timeout: 5500, maximumAge: 0 }
-    );
-
-    if (navigator.geolocation.watchPosition) {
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const acc = Number(pos.coords.accuracy || 999999);
-          if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
-            bestPos = pos;
-          }
-          if (acc <= 100) {
-            finish(bestPos, null);
-          }
-        },
-        () => {
-          if (!bestPos) {
-            navigator.geolocation.getCurrentPosition(
-              (p) => finish(p, null),
-              (e2) => finish(null, e2),
-              { enableHighAccuracy: false, timeout: 5000, maximumAge: 0 }
-            );
-          }
-        },
-        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 }
-      );
-    } else {
-      navigator.geolocation.getCurrentPosition(
-        (p) => finish(p, null),
-        (e) => finish(null, e),
-        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 }
-      );
-    }
-  });
 }
 
 function detectCustomerLocation() {
@@ -1229,97 +1092,38 @@ function detectCustomerLocation() {
   const latEl = document.getElementById("deliveryLat");
   const lngEl = document.getElementById("deliveryLng");
   const areaHidden = document.getElementById("deliveryAreaInfo");
-
   if (!navigator.geolocation) {
-    setPinStatusMessage(
-      "Aapka browser GPS support nahi karta. Kripya apna address neeche likh kar order place karein.",
-      "warn"
-    );
+    setPinStatusMessage("Browser GPS support nahi karta. Address likh kar order karein.", "warn");
     return;
   }
-
-  if (btn) btn.disabled = true;
-  setPinStatusMessage("&#128205; Aapki live location fetch ho rahi hai...", "");
-
-  acquireBestPosition(9000)
-    .then(async (pos) => {
+  btn.disabled = true;
+  setPinStatusMessage("&#128205; Live location fetch ho rahi hai...", "");
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
       const lat = Number(pos.coords.latitude).toFixed(6);
       const lng = Number(pos.coords.longitude).toFixed(6);
-      const acc = Math.round(Number(pos.coords.accuracy || 0));
-
-      if (latEl) latEl.value = lat;
-      if (lngEl) lngEl.value = lng;
-
+      latEl.value = lat;
+      lngEl.value = lng;
       let placeLabel = `Live Location (${lat}, ${lng})`;
-      let resolvedAddress = "";
-
       try {
-        const resp = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
-        );
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
         const geo = await resp.json();
         if (geo?.display_name) {
-          resolvedAddress = geo.display_name;
           if (areaHidden) areaHidden.value = geo.display_name;
-          const shortArea = geo.address?.suburb || geo.address?.neighbourhood || geo.address?.city || geo.address?.town || geo.address?.county;
-          if (shortArea) placeLabel = shortArea;
+          if (addrEl && !addrEl.value.trim()) addrEl.value = geo.display_name;
+          placeLabel = geo.address?.suburb || geo.address?.neighbourhood || geo.address?.city || placeLabel;
         }
       } catch (_) {}
-
-      if (addrEl && !addrEl.value.trim() && resolvedAddress) {
-        addrEl.value = resolvedAddress;
-      }
-
       syncCheckoutMapPreview();
-      const radiusCheck = evaluateDeliveryRadius(lat, lng, placeLabel);
-
-      if (radiusCheck.allowed) {
-        const accNote = acc > 0 ? ` &bull; Accuracy: ~${acc}m` : "";
-        setPinStatusMessage(
-          `&#9989; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) &bull; Store se <b>${radiusCheck.distanceKm} km</b> door (${DELIVERY_RADIUS_KM} km ke andar)${accNote}.`,
-          "ok"
-        );
-      } else {
-        setPinStatusMessage(
-          `&#10060; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) store se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${DELIVERY_RADIUS_KM} km</b> ke andar hoti hai.`,
-          "err"
-        );
-      }
-
-      if (btn) btn.disabled = false;
-    })
-    .catch((err) => {
-      if (btn) btn.disabled = false;
-      if (err && err.code === 1) {
-        setPinStatusMessage(
-          "Location permission allow nahi hai. Browser mein Location ON karein ya neeche apna address likh kar order karein.",
-          "warn"
-        );
-      } else {
-        setPinStatusMessage(
-          "GPS signal nahi mil paya. Ek baar aur <b>Get My Live Location</b> dabayein ya neeche address likh kar order karein.",
-          "warn"
-        );
-      }
-    });
-}
-
-function renderLogoImg(className = "site-logo") {
-  return `<img src="${escapeHTML(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="${escapeHTML(className)}" onerror="this.style.display='none'">`;
-}
-
-function applyLogoEverywhere() {
-  const favicon = document.getElementById("siteFavicon");
-  if (favicon) favicon.href = LOGO_SRC;
-
-  const headerWrap = document.getElementById("headerLogoWrap");
-  if (headerWrap) headerWrap.innerHTML = renderLogoImg("site-logo");
-
-  const successLogo = document.getElementById("orderSuccessLogo");
-  if (successLogo) successLogo.innerHTML = renderLogoImg("inline-logo");
-
-  const adminLogo = document.getElementById("adminBrandLogo");
-  if (adminLogo) adminLogo.innerHTML = renderLogoImg("inline-logo");
+      evaluateDeliveryRadius(lat, lng, placeLabel);
+      btn.disabled = false;
+    },
+    (err) => {
+      btn.disabled = false;
+      setPinStatusMessage("Location nahi mil saki: " + err.message, "warn");
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
 }
 
 function setImagePreview(src) {
@@ -1333,33 +1137,17 @@ function setImagePreview(src) {
   }
   preview.src = cleanSrc;
   preview.style.display = "block";
-  preview.onerror = function() {
-    preview.style.display = "none";
-  };
 }
 
 function syncImagePreviewFromInput() {
   const val = document.getElementById("productImage").value.trim();
-  if (val) {
-    uploadedProductImageData = "";
-    setImagePreview(val);
-  } else {
-    setImagePreview(uploadedProductImageData);
-  }
+  if (val) uploadedProductImageData = "";
+  setImagePreview(val || uploadedProductImageData);
 }
-
-let uploadedProductImageData = "";
 
 function handleProductImageFile(input) {
   const file = input.files && input.files[0];
-  if (!file) return;
-
-  if (!file.type || !file.type.startsWith("image/")) {
-    alert("Kripya sirf valid image file (JPG, PNG, WEBP) chunein.");
-    input.value = "";
-    return;
-  }
-
+  if (!file || !file.type.startsWith("image/")) return;
   const reader = new FileReader();
   reader.onload = function(e) {
     const img = new Image();
@@ -1369,23 +1157,15 @@ function handleProductImageFile(input) {
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
-
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
-      const approxBytes = compressedDataUrl.length;
-      if (approxBytes > 750000) {
-        alert("Image size thoda bada ho gaya hai. Kripya chhoti photo ya image URL use karein.");
-        input.value = "";
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+      if (dataUrl.length > 750000) {
+        alert("Image size bada hai.");
         return;
       }
-
-      uploadedProductImageData = compressedDataUrl;
+      uploadedProductImageData = dataUrl;
       document.getElementById("productImage").value = "";
-      document.getElementById("productImage").placeholder = `Uploaded photo ready (~${Math.round(approxBytes / 1024)} KB) — ya naya URL daalein`;
-      setImagePreview(compressedDataUrl);
-      document.getElementById("productMessage").innerText = "Image compressed & ready! Ab 'Save Product' par click karein.";
+      setImagePreview(dataUrl);
     };
     img.src = e.target.result;
   };
@@ -1393,377 +1173,17 @@ function handleProductImageFile(input) {
 }
 
 function getEffectiveProductImage() {
-  const urlVal = document.getElementById("productImage").value.trim();
-  if (urlVal) return urlVal;
-  return uploadedProductImageData;
+  return document.getElementById("productImage").value.trim() || uploadedProductImageData;
 }
 
 function getCategoryIcon(category) {
   const c = String(category || "").toLowerCase();
   if (c.includes("fruit")) return "&#127818;";
   if (c.includes("veg")) return "&#129382;";
-  if (c.includes("dairy") || c.includes("milk")) return "&#129371;";
-  if (c.includes("pantry") || c.includes("grain") || c.includes("bread")) return "&#127838;";
-  if (c.includes("bev") || c.includes("drink") || c.includes("juice")) return "&#129380;";
+  if (c.includes("dairy")) return "&#129371;";
+  if (c.includes("pantry")) return "&#127838;";
+  if (c.includes("bev")) return "&#129380;";
   return "&#128722;";
-}
-
-function formatPrice(amount) {
-  return Number(amount || 0).toLocaleString("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2
-  });
-}
-
-function formatPlainAmount(amount) {
-  return "Rs." + Number(amount || 0).toFixed(2);
-}
-
-function formatDateTime(ts) {
-  if (!ts) return "";
-  return new Date(Number(ts)).toLocaleString("en-IN", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  });
-}
-
-function calculateDeliveryCharge(subtotal) {
-  if (subtotal <= 0) return 0;
-  return subtotal < FREE_DELIVERY_MIN ? DELIVERY_CHARGE : 0;
-}
-
-function renderSummaryHTML(subtotal) {
-  const delivery = calculateDeliveryCharge(subtotal);
-  const grandTotal = subtotal + delivery;
-  const deliveryLabel = subtotal <= 0
-    ? formatPrice(0)
-    : (delivery === 0 ? `<b style="color:#176b3a;">FREE</b>` : formatPrice(delivery));
-
-  return `
-    <p><span>Items Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
-    <p><span>Delivery Charge:</span> <span>${deliveryLabel}</span></p>
-    <p class="grand-total"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
-  `;
-}
-
-function renderAdminSalesStats() {
-  const container = document.getElementById("adminSalesStats");
-  if (!container) return;
-
-  const activeOrders = adminOrders.filter(o => o.status !== "Cancelled");
-  const totalRevenue = activeOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
-  const deliveredRevenue = adminOrders
-    .filter(o => o.status === "Delivered")
-    .reduce((sum, o) => sum + Number(o.total || 0), 0);
-  const pendingCount = adminOrders.filter(o => ["Pending", "Accepted", "Packed", "Out for Delivery"].includes(o.status)).length;
-  const deliveredCount = adminOrders.filter(o => o.status === "Delivered").length;
-  const cancelledCount = adminOrders.filter(o => o.status === "Cancelled").length;
-  const lowStockCount = products.filter(p => Number(p.stock || 0) <= 5).length;
-
-  container.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-label">Net Order Value</div>
-      <div class="stat-value">${formatPrice(totalRevenue)}</div>
-      <div class="small">${activeOrders.length} active/completed orders</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Delivered Revenue</div>
-      <div class="stat-value">${formatPrice(deliveredRevenue)}</div>
-      <div class="small">${deliveredCount} delivered orders</div>
-    </div>
-    <div class="stat-card warn">
-      <div class="stat-label">In Progress</div>
-      <div class="stat-value">${pendingCount}</div>
-      <div class="small">Pending to Out for Delivery</div>
-    </div>
-    <div class="stat-card danger-card">
-      <div class="stat-label">Cancelled Orders</div>
-      <div class="stat-value">${cancelledCount}</div>
-      <div class="small">Stock auto-restored</div>
-    </div>
-    <div class="stat-card ${lowStockCount > 0 ? "warn" : ""}">
-      <div class="stat-label">Low Stock Items</div>
-      <div class="stat-value">${lowStockCount}</div>
-      <div class="small">Stock &le; 5 units</div>
-    </div>
-  `;
-}
-
-function findOrderById(orderId) {
-  const idStr = String(orderId);
-  if (lastPlacedOrder && String(lastPlacedOrder.id) === idStr) return lastPlacedOrder;
-  if (trackedOrder && String(trackedOrder.id) === idStr) return trackedOrder;
-  const inCust = customerOrders.find(o => String(o.id) === idStr);
-  if (inCust) return inCust;
-  const inAdmin = adminOrders.find(o => String(o.id) === idStr);
-  if (inAdmin) return inAdmin;
-  return null;
-}
-
-function imageElementToDataUrl(imgEl) {
-  try {
-    if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return null;
-    const canvas = document.createElement("canvas");
-    canvas.width = imgEl.naturalWidth;
-    canvas.height = imgEl.naturalHeight;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(imgEl, 0, 0);
-    return canvas.toDataURL("image/png");
-  } catch (_) {
-    return null;
-  }
-}
-
-async function loadLogoDataUrlForPdf() {
-  const domLogo =
-    document.querySelector("#headerLogoWrap img") ||
-    document.querySelector(".site-logo") ||
-    document.querySelector(".inline-logo");
-
-  const fromDom = imageElementToDataUrl(domLogo);
-  if (fromDom) return fromDom;
-
-  if (!LOGO_SRC) return null;
-
-  try {
-    const resp = await fetch(LOGO_SRC);
-    if (resp.ok) {
-      const blob = await resp.blob();
-      const dataUrl = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : null);
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(blob);
-      });
-      if (dataUrl) return dataUrl;
-    }
-  } catch (_) {}
-
-  return await new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(imageElementToDataUrl(img));
-    img.onerror = () => resolve(null);
-    img.src = LOGO_SRC;
-  });
-}
-
-async function generateBillPdfBase64(order) {
-  const jspdfLib = window.jspdf && window.jspdf.jsPDF;
-  if (!jspdfLib) {
-    throw new Error("jsPDF library load nahi hui. Internet check karein ya page refresh karein.");
-  }
-
-  const doc = new jspdfLib({ unit: "pt", format: "a4" });
-  const items = order.items || [];
-  const computedSubtotal = items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
-  const subtotal = Number(order.subtotal ?? computedSubtotal);
-  const deliveryCharge = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
-  const grandTotal = Number(order.total ?? (subtotal + deliveryCharge));
-
-  const logoDataUrl = await loadLogoDataUrlForPdf();
-  let y = 46;
-
-  if (logoDataUrl) {
-    try {
-      const format = logoDataUrl.includes("image/jpeg") ? "JPEG" : "PNG";
-      doc.addImage(logoDataUrl, format, 40, y - 10, 62, 44);
-    } catch (_) {
-      try {
-        doc.addImage(logoDataUrl, "PNG", 40, y - 10, 62, 44);
-      } catch (_) {}
-    }
-  }
-
-  const textX = logoDataUrl ? 114 : 40;
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(18);
-  doc.setTextColor(17, 92, 49);
-  doc.text("Greenleaf Grocery", textX, y + 6);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(80, 95, 85);
-  doc.text("Order Invoice - Cash on Delivery", textX, y + 22);
-
-  y += 54;
-  doc.setTextColor(25, 35, 28);
-  doc.text(`Order ID: ${String(order.id || "")}`, 40, y);
-  y += 15;
-  doc.text(`Date: ${String(order.date || formatDateTime(order.createdAt) || "")}`, 40, y);
-  y += 15;
-  doc.text(`Status: ${String(order.status || "")}`, 40, y);
-  y += 15;
-  doc.text(`Customer: ${String(order.name || "")} (${String(order.mobile || "")})`, 40, y);
-  y += 15;
-
-  const pinText = order.pincode ? ` - Pin: ${String(order.pincode)}` : "";
-  const addrLines = doc.splitTextToSize(`Address: ${String(order.address || "")}${pinText}`, 510);
-  doc.text(addrLines, 40, y);
-  y += addrLines.length * 14 + 10;
-
-  doc.setFont("helvetica", "bold");
-  doc.text("Item", 40, y);
-  doc.text("Qty", 300, y);
-  doc.text("Rate", 370, y);
-  doc.text("Amount", 465, y);
-  y += 8;
-  doc.setDrawColor(180, 200, 188);
-  doc.line(40, y, 555, y);
-  y += 16;
-
-  doc.setFont("helvetica", "normal");
-  for (const item of items) {
-    const qty = Number(item.qty || 0);
-    const rate = Number(item.price || 0);
-    const amt = rate * qty;
-    const nameWrapped = doc.splitTextToSize(String(item.name || ""), 245);
-    doc.text(nameWrapped, 40, y);
-    doc.text(String(qty), 300, y);
-    doc.text(formatPlainAmount(rate), 370, y);
-    doc.text(formatPlainAmount(amt), 465, y);
-    y += Math.max(nameWrapped.length * 14, 18);
-
-    if (y > 720) {
-      doc.addPage();
-      y = 48;
-    }
-  }
-
-  y += 8;
-  doc.line(40, y, 555, y);
-  y += 18;
-  doc.text(`Subtotal: ${formatPlainAmount(subtotal)}`, 365, y);
-  y += 16;
-  doc.text(`Delivery: ${deliveryCharge === 0 ? "FREE" : formatPlainAmount(deliveryCharge)}`, 365, y);
-  y += 18;
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(17, 92, 49);
-  doc.text(`Grand Total: ${formatPlainAmount(grandTotal)}`, 365, y);
-
-  y += 28;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(95, 110, 100);
-  doc.text("Thank you for shopping with Greenleaf Grocery!", 40, y);
-
-  const dataUri = doc.output("datauristring");
-  const commaIdx = dataUri.indexOf(",");
-  return commaIdx >= 0 ? dataUri.slice(commaIdx + 1) : null;
-}
-
-function buildPrintableBillHTML(order) {
-  const items = order.items || [];
-  const computedSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.qty || 0), 0);
-  const subtotal = Number(order.subtotal ?? computedSubtotal);
-  const deliveryCharge = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
-  const grandTotal = Number(order.total ?? (subtotal + deliveryCharge));
-
-  const rowsHtml = items.map(i => {
-    const qty = Number(i.qty || 0);
-    const rate = Number(i.price || 0);
-    return `
-      <tr>
-        <td>${escapeHTML(i.name)}</td>
-        <td>${qty}</td>
-        <td>${formatPrice(rate)}</td>
-        <td>${formatPrice(rate * qty)}</td>
-      </tr>
-    `;
-  }).join("");
-
-  return `
-    <div class="bill-box">
-      <div class="bill-header">
-        ${renderLogoImg("bill-logo")}
-        <h2>Greenleaf Grocery</h2>
-        <p class="small" style="margin:0;">Order Invoice &bull; Cash on Delivery</p>
-      </div>
-      <p class="small" style="margin:4px 0;"><b>Order ID:</b> ${escapeHTML(order.id)}</p>
-      <p class="small" style="margin:4px 0;"><b>Date:</b> ${escapeHTML(order.date || formatDateTime(order.createdAt))}</p>
-      <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
-      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}</p>
-      <table class="bill-table">
-        <thead>
-          <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-      <div class="bill-totals">
-        <p><span>Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
-        <p><span>Delivery:</span> <span>${deliveryCharge === 0 ? "FREE" : formatPrice(deliveryCharge)}</span></p>
-        <p class="bill-grand"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
-      </div>
-    </div>
-  `;
-}
-
-async function printOrderBill(orderId) {
-  const order = findOrderById(orderId);
-  if (!order) {
-    alert("Bill details nahi mil paye.");
-    return;
-  }
-
-  const fileName = `Greenleaf-Bill-${order.id}.pdf`;
-  const cap = window.Capacitor;
-  const isNative = Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
-
-  let pdfBase64 = null;
-  try {
-    pdfBase64 = await generateBillPdfBase64(order);
-  } catch (pdfErr) {
-    alert("PDF banane mein error aaya: " + (pdfErr && pdfErr.message ? pdfErr.message : pdfErr));
-    return;
-  }
-
-  if (isNative && pdfBase64 && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
-    try {
-      const saved = await cap.Plugins.Filesystem.writeFile({
-        path: fileName,
-        data: pdfBase64,
-        directory: "CACHE"
-      });
-
-      await cap.Plugins.Share.share({
-        title: `Bill - ${order.id}`,
-        text: `Greenleaf Grocery Bill (${order.id})`,
-        url: saved.uri,
-        dialogTitle: "Open PDF / Print Bill"
-      });
-      return;
-    } catch (err) {
-      alert("PDF share/open mein problem aayi: " + (err && err.message ? err.message : err));
-      return;
-    }
-  }
-
-  if (pdfBase64) {
-    const link = document.createElement("a");
-    link.href = "data:application/pdf;base64," + pdfBase64;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    return;
-  }
-
-  const printArea = document.getElementById("printBillArea");
-  printArea.innerHTML = buildPrintableBillHTML(order);
-  printArea.style.display = "block";
-  window.print();
-  setTimeout(() => {
-    printArea.style.display = "";
-  }, 600);
-}
-
-function printConfirmedOrder() {
-  if (lastPlacedOrder && lastPlacedOrder.id) {
-    printOrderBill(lastPlacedOrder.id);
-  }
 }
 
 function saveCart() {
@@ -1787,21 +1207,12 @@ function sanitizeCartAgainstProducts() {
 }
 
 function stopOrderListeners() {
-  if (typeof unsubscribeCustomerOrders === "function") {
-    unsubscribeCustomerOrders();
-    unsubscribeCustomerOrders = null;
-  }
-  if (typeof unsubscribeAdminOrders === "function") {
-    unsubscribeAdminOrders();
-    unsubscribeAdminOrders = null;
-  }
+  if (typeof unsubscribeCustomerOrders === "function") { unsubscribeCustomerOrders(); unsubscribeCustomerOrders = null; }
+  if (typeof unsubscribeAdminOrders === "function") { unsubscribeAdminOrders(); unsubscribeAdminOrders = null; }
 }
 
 function hideAll() {
-  [
-    "shop", "cart", "checkout", "orderSuccess",
-    "myOrders", "trackOrder", "customerAuth", "adminLogin", "adminPanel"
-  ].forEach(id => {
+  ["shop", "cart", "checkout", "orderSuccess", "myOrders", "trackOrder", "customerAuth", "adminLogin", "adminPanel"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
 }
@@ -1825,47 +1236,15 @@ function showCheckout() {
     alert("Your cart is empty");
     return;
   }
-
   hideAll();
   document.getElementById("checkout").classList.remove("hidden");
-  document.getElementById("checkoutMessage").innerText = "";
   document.getElementById("checkoutSummary").innerHTML = renderSummaryHTML(getSubtotal());
-
   if (currentUser && !currentUser.isAdmin) {
-    document.getElementById("checkoutLoginHint").innerText =
-      `Logged in as ${currentUser.email} — aapki saved delivery details auto-fill ho gayi hain.`;
-    if (currentUser.name && !document.getElementById("customerName").value) {
-      document.getElementById("customerName").value = currentUser.name;
-    }
-    if (currentUser.mobile && !document.getElementById("customerMobile").value) {
-      document.getElementById("customerMobile").value = currentUser.mobile;
-    }
-    if (currentUser.address && !document.getElementById("customerAddress").value) {
-      document.getElementById("customerAddress").value = currentUser.address;
-    }
-    if (currentUser.pincode && !document.getElementById("customerPincode").value) {
-      document.getElementById("customerPincode").value = currentUser.pincode;
-    }
-  } else {
-    document.getElementById("checkoutLoginHint").innerText =
-      "Tip: Customer Login karne par aapka address save rahega aur orders ek jagah track honge (Guest checkout bhi chalu hai).";
+    if (currentUser.name && !document.getElementById("customerName").value) document.getElementById("customerName").value = currentUser.name;
+    if (currentUser.mobile && !document.getElementById("customerMobile").value) document.getElementById("customerMobile").value = currentUser.mobile;
+    if (currentUser.address && !document.getElementById("customerAddress").value) document.getElementById("customerAddress").value = currentUser.address;
   }
-
   syncCheckoutMapPreview();
-  const existingLat = document.getElementById("deliveryLat")?.value.trim();
-  const existingLng = document.getElementById("deliveryLng")?.value.trim();
-  if (!existingLat || !existingLng) {
-    setTimeout(() => {
-      const checkoutSec = document.getElementById("checkout");
-      if (checkoutSec && !checkoutSec.classList.contains("hidden")) {
-        const curLat = document.getElementById("deliveryLat")?.value.trim();
-        const curLng = document.getElementById("deliveryLng")?.value.trim();
-        if (!curLat || !curLng) {
-          detectCustomerLocation();
-        }
-      }
-    }, 250);
-  }
 }
 
 function showTrackOrder() {
@@ -1875,10 +1254,7 @@ function showTrackOrder() {
 }
 
 function showMyOrders() {
-  if (!currentUser) {
-    showCustomerAuth();
-    return;
-  }
+  if (!currentUser) { showCustomerAuth(); return; }
   selectedOrderStatusFilter = "All";
   hideAll();
   document.getElementById("myOrders").classList.remove("hidden");
@@ -1890,7 +1266,6 @@ function showCustomerAuth() {
   hideAll();
   switchCustomerAuthMode("login");
   document.getElementById("customerAuth").classList.remove("hidden");
-  document.getElementById("customerAuthMsg").innerText = "";
 }
 
 function switchCustomerAuthMode(mode) {
@@ -1902,7 +1277,6 @@ function switchCustomerAuthMode(mode) {
   document.getElementById("custRegMobile").classList.toggle("hidden", !isSignup);
   document.getElementById("tabLoginBtn").classList.toggle("secondary", isSignup);
   document.getElementById("tabSignupBtn").classList.toggle("secondary", !isSignup);
-  document.getElementById("customerAuthMsg").innerText = "";
 }
 
 async function submitCustomerAuth() {
@@ -1910,15 +1284,11 @@ async function submitCustomerAuth() {
   const password = document.getElementById("custPassword").value;
   const msg = document.getElementById("customerAuthMsg");
   const btn = document.getElementById("customerAuthSubmitBtn");
-
   if (!email || password.length < 6) {
     msg.innerText = "Sahi email aur kam se kam 6 akshar ka password daalein.";
     return;
   }
-
   btn.disabled = true;
-  msg.innerText = customerAuthMode === "signup" ? "Account ban raha hai..." : "Logging in...";
-
   try {
     if (customerAuthMode === "signup") {
       const name = document.getElementById("custRegName").value.trim();
@@ -1932,10 +1302,9 @@ async function submitCustomerAuth() {
     } else {
       await window.firebaseLoginWithRole(email, password);
     }
-    msg.innerText = "";
     showShop();
-  } catch (error) {
-    msg.innerText = "Error: " + error.message;
+  } catch (err) {
+    msg.innerText = "Error: " + err.message;
   } finally {
     btn.disabled = false;
   }
@@ -1952,35 +1321,18 @@ async function loginAdmin() {
   const password = document.getElementById("adminPassword").value;
   const message = document.getElementById("loginMessage");
   const btn = document.getElementById("adminLoginSubmitBtn");
-
-  if (!email || !password) {
-    message.innerHTML = `<p class="small">Enter admin email and password</p>`;
-    return;
-  }
-
+  if (!email || !password) return;
   btn.disabled = true;
-  message.innerHTML = `<p class="small">Verifying admin credentials...</p>`;
-
   try {
     const profile = await window.firebaseLoginWithRole(email, password);
-
     if (!profile.isAdmin) {
       await window.firebaseLogout();
-      message.innerHTML = `
-        <div class="error-box">
-          <b>Login safal hua, lekin is user ko Admin role nahi mila hai!</b><br><br>
-          Firestore Database mein <b>users</b> collection ke andar niche di gayi ID ka document banayein:<br>
-          - <b>Document ID:</b> <code>${escapeHTML(profile.uid)}</code><br>
-          - <b>Field:</b> <code>role</code> = <code>"admin"</code>
-        </div>
-      `;
+      message.innerHTML = `<div class="error-box">Is account ko Admin role nahi mila hai.</div>`;
       return;
     }
-
-    message.innerHTML = "";
     syncAuthUI(profile);
-  } catch (error) {
-    message.innerHTML = `<div class="error-box">Login failed: ${escapeHTML(error.message)}</div>`;
+  } catch (err) {
+    message.innerHTML = `<div class="error-box">Login failed: ${escapeHTML(err.message)}</div>`;
   } finally {
     btn.disabled = false;
   }
@@ -1988,13 +1340,7 @@ async function loginAdmin() {
 
 async function logoutUser() {
   stopOrderListeners();
-  if (window.firebaseLogout) {
-    try {
-      await window.firebaseLogout();
-    } catch (error) {
-      console.error(error);
-    }
-  }
+  if (window.firebaseLogout) await window.firebaseLogout();
   showShop();
 }
 
@@ -2018,12 +1364,9 @@ function syncAuthUI(userProfile) {
   const statusBar = document.getElementById("userStatusBar");
   if (isLoggedIn) {
     statusBar.classList.remove("hidden");
-    statusBar.innerText = isAdmin
-      ? `Admin Logged In: ${userProfile.email}`
-      : `Welcome, ${userProfile.name || userProfile.email}`;
+    statusBar.innerText = isAdmin ? `Admin Logged In: ${userProfile.email}` : `Welcome, ${userProfile.name || userProfile.email}`;
   } else {
     statusBar.classList.add("hidden");
-    statusBar.innerText = "";
   }
 
   document.getElementById("customerLoginBtn").classList.toggle("hidden", isLoggedIn);
@@ -2032,26 +1375,15 @@ function syncAuthUI(userProfile) {
   document.getElementById("myOrdersBtn").classList.toggle("hidden", !isCustomer);
   document.getElementById("adminPanelBtn").classList.toggle("hidden", !isAdmin);
 
-  if (isAdmin) {
-    showAdminPanel();
-  } else if (!document.getElementById("adminPanel").classList.contains("hidden")) {
-    showShop();
-  }
+  if (isAdmin) showAdminPanel();
+  else if (!document.getElementById("adminPanel").classList.contains("hidden")) showShop();
 }
 
 function addToCart(id) {
   const p = products.find(x => String(x.id) === String(id));
-  if (!p || Number(p.stock) <= 0) {
-    alert("Product out of stock");
-    return;
-  }
-
+  if (!p || Number(p.stock) <= 0) return;
   const qty = Number(cart[id] || 0);
-  if (qty >= Number(p.stock)) {
-    alert("Available stock limit reached");
-    return;
-  }
-
+  if (qty >= Number(p.stock)) return;
   cart[id] = qty + 1;
   saveCart();
   updateCartCount();
@@ -2060,16 +1392,9 @@ function addToCart(id) {
 function changeQty(id, change) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
-
   const qty = Number(cart[id] || 0) + change;
-  if (qty <= 0) {
-    delete cart[id];
-  } else if (qty <= Number(p.stock)) {
-    cart[id] = qty;
-  } else {
-    alert("Available stock limit reached");
-  }
-
+  if (qty <= 0) delete cart[id];
+  else if (qty <= Number(p.stock)) cart[id] = qty;
   saveCart();
   renderCart();
   updateCartCount();
@@ -2087,8 +1412,7 @@ function getSubtotal() {
 }
 
 function updateCartCount() {
-  const totalQty = Object.values(cart).reduce((a, b) => a + Number(b), 0);
-  document.getElementById("cartCount").innerText = totalQty;
+  document.getElementById("cartCount").innerText = Object.values(cart).reduce((a, b) => a + Number(b), 0);
 }
 
 function selectCategory(cat) {
@@ -2109,18 +1433,12 @@ function toggleInStockFilter() {
 function renderCategoryBar() {
   const bar = document.getElementById("categoryFilterBar");
   const categories = ["All", ...new Set(products.map(p => String(p.category || "General").trim()).filter(Boolean))];
-  if (!categories.includes(selectedCategory)) {
-    selectedCategory = "All";
-  }
-
-  bar.innerHTML = categories.map(cat => {
-    const active = selectedCategory === cat;
-    return `
-      <button class="${active ? "" : "ghost-pill"}" onclick="selectCategory('${escapeHTML(cat)}')">
-        ${cat === "All" ? "All Items" : `${getCategoryIcon(cat)} ${escapeHTML(cat)}`}
-      </button>
-    `;
-  }).join("");
+  if (!categories.includes(selectedCategory)) selectedCategory = "All";
+  bar.innerHTML = categories.map(cat => `
+    <button class="${selectedCategory === cat ? "" : "ghost-pill"}" onclick="selectCategory('${escapeHTML(cat)}')">
+      ${cat === "All" ? "All Items" : `${getCategoryIcon(cat)} ${escapeHTML(cat)}`}
+    </button>
+  `).join("");
 }
 
 function renderProducts() {
@@ -2143,33 +1461,17 @@ function renderProducts() {
     const inStock = stockNum > 0;
     const catRaw = p.category || "General";
     const catLabel = escapeHTML(catRaw);
-
-    let stockClass = "stock-ok";
-    let stockLabel = `In Stock (${stockNum})`;
-    if (!inStock) {
-      stockClass = "stock-out";
-      stockLabel = "Out of Stock";
-    } else if (stockNum <= 5) {
-      stockClass = "stock-low";
-      stockLabel = `Hurry! Only ${stockNum} left`;
-    }
-
+    const stockClass = !inStock ? "stock-out" : stockNum <= 5 ? "stock-low" : "stock-ok";
+    const stockLabel = !inStock ? "Out of Stock" : stockNum <= 5 ? `Only ${stockNum} left` : `In Stock (${stockNum})`;
     const mediaHtml = p.image && p.image !== "no-image"
       ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none'">`
-      : `
-        <div class="product-placeholder">
-          <span class="ph-icon">${getCategoryIcon(catRaw)}</span>
-          <span class="ph-cat">${catLabel}</span>
-        </div>
-      `;
+      : `<div class="product-placeholder"><span class="ph-icon">${getCategoryIcon(catRaw)}</span><span class="ph-cat">${catLabel}</span></div>`;
 
     return `
       <div class="product">
         <div>
           ${mediaHtml}
-          <div class="product-meta-top">
-            <span class="cat-tag">${catLabel}</span>
-          </div>
+          <span class="cat-tag">${catLabel}</span>
           <h3>${escapeHTML(p.name)}</h3>
           <p class="price">${formatPrice(p.price)}</p>
           <p class="stock-text ${stockClass}">${stockLabel}</p>
@@ -2186,14 +1488,12 @@ function renderCart() {
   sanitizeCartAgainstProducts();
   const cartProducts = products.filter(p => Number(cart[p.id] || 0) > 0);
   const noteEl = document.getElementById("cartDeliveryNote");
-
   if (!cartProducts.length) {
     document.getElementById("cartItems").innerText = "Your cart is empty";
     noteEl.classList.add("hidden");
     document.getElementById("cartSummary").innerHTML = renderSummaryHTML(0);
     return;
   }
-
   document.getElementById("cartItems").innerHTML = cartProducts.map(p => `
     <div class="panel">
       <b>${escapeHTML(p.name)}</b> &mdash; ${formatPrice(p.price)}
@@ -2203,23 +1503,17 @@ function renderCart() {
       <button class="danger" onclick="removeItem('${escapeHTML(p.id)}')">Remove</button>
     </div>
   `).join("");
-
   const subtotal = getSubtotal();
   noteEl.classList.remove("hidden");
-  if (subtotal < FREE_DELIVERY_MIN) {
-    const remaining = FREE_DELIVERY_MIN - subtotal;
-    noteEl.innerHTML = `Add <b>${formatPrice(remaining)}</b> more to get <b>FREE Delivery</b> (otherwise ${formatPrice(DELIVERY_CHARGE)} delivery charge applies).`;
-  } else {
-    noteEl.innerHTML = `&#128666; Yay! You unlocked <b>FREE Delivery</b> on this order.`;
-  }
-
+  noteEl.innerHTML = subtotal < FREE_DELIVERY_MIN
+    ? `Add <b>${formatPrice(FREE_DELIVERY_MIN - subtotal)}</b> more for <b>FREE Delivery</b>.`
+    : `&#128666; <b>FREE Delivery</b> unlocked!`;
   document.getElementById("cartSummary").innerHTML = renderSummaryHTML(subtotal);
 }
 
 async function placeOrder() {
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
-  const pincode = document.getElementById("customerPincode").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
   const latVal = document.getElementById("deliveryLat").value.trim();
   const lngVal = document.getElementById("deliveryLng").value.trim();
@@ -2232,45 +1526,32 @@ async function placeOrder() {
     alert("Enter your name and valid 10-digit mobile number");
     return;
   }
-
   if (!address && (!latVal || !lngVal)) {
-    alert("Kripya 'Get My Live Location' se location lein ya apna delivery address likhein");
+    alert("Kripya live location lein ya address likhein");
     return;
   }
   const effectiveAddress = address || areaInfo || `GPS Location (${latVal}, ${lngVal})`;
-
-  if (Object.keys(cart).length === 0) {
-    alert("Cart is empty");
-    return;
-  }
-
-  const distRaw = document.getElementById("deliveryDistanceKm")?.value.trim();
-  const radiusFlag = document.getElementById("deliveryWithinRadius")?.value;
   let locationLat = latVal ? Number(latVal) : null;
   let locationLng = lngVal ? Number(lngVal) : null;
-  let distanceKm = distRaw ? Number(distRaw) : null;
+  let distanceKm = null;
 
   if (locationLat != null && locationLng != null && !isNaN(locationLat) && !isNaN(locationLng)) {
     const check = evaluateDeliveryRadius(locationLat, locationLng, "Delivery Location");
     distanceKm = check.distanceKm;
     if (!check.allowed) {
-      alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai. Aapki location ${distanceKm} km door hai.`);
+      alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar hoti hai.`);
       return;
     }
-  } else if (radiusFlag === "false") {
-    alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai.`);
-    return;
   }
 
   btn.disabled = true;
   msg.innerText = "Placing order...";
-
   try {
     const order = await window.firebaseCreateOrder({
       name,
       mobile,
       address: effectiveAddress,
-      pincode,
+      pincode: "",
       areaInfo,
       locationLat,
       locationLng,
@@ -2282,69 +1563,36 @@ async function placeOrder() {
       cartSnapshot: { ...cart }
     });
 
-    if (currentUser && !currentUser.isAdmin && window.firebaseSaveCustomerAddress) {
-      try {
-        await window.firebaseSaveCustomerAddress(currentUser.uid, { name, mobile, address: effectiveAddress, pincode });
-        currentUser.name = name;
-        currentUser.mobile = mobile;
-        currentUser.address = effectiveAddress;
-        currentUser.pincode = pincode;
-      } catch (e) {
-        console.warn("Could not save address:", e);
-      }
-    }
-
     lastPlacedOrder = order;
     cart = {};
     saveCart();
     updateCartCount();
     await window.loadFirebaseProducts();
-
     msg.innerText = "";
 
     hideAll();
     document.getElementById("orderSuccess").classList.remove("hidden");
-    document.getElementById("viewMyOrdersAfterPlace").classList.toggle(
-      "hidden",
-      !(currentUser && !currentUser.isAdmin)
-    );
-
-    const deliveryText = Number(order.deliveryCharge || 0) === 0
-      ? "FREE"
-      : formatPrice(order.deliveryCharge);
-
+    document.getElementById("viewMyOrdersAfterPlace").classList.toggle("hidden", !(currentUser && !currentUser.isAdmin));
     document.getElementById("orderConfirmation").innerHTML = `
       <h3>Order placed successfully!</h3>
-      <p>Order ID: <b>${escapeHTML(order.id)}</b> <span class="small">(Tracking ke liye ise note kar lein)</span></p>
-      <p><b>Delivery Address:</b> ${escapeHTML(order.address)}${order.pincode ? ` &mdash; <b>Pin:</b> ${escapeHTML(order.pincode)}` : ""}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
-      ${renderOrderMapLinkHTML(order, "Open Delivery Location in Google Maps")}
-      <p>Subtotal: ${formatPrice(order.subtotal ?? order.total)}</p>
-      <p>Delivery Charge: <b>${deliveryText}</b></p>
+      <p>Order ID: <b>${escapeHTML(order.id)}</b></p>
+      <p><b>Delivery Address:</b> ${escapeHTML(order.address)}</p>
+      ${renderOrderMapLinkHTML(order, "Open in Google Maps")}
       <p>Grand Total: <b>${formatPrice(order.total)}</b></p>
-      <p>Payment: Cash on Delivery</p>
       <p>Status: <span class="badge">${escapeHTML(order.status)}</span></p>
     `;
-  } catch (error) {
-    msg.innerText = "Order failed: " + error.message;
+  } catch (err) {
+    msg.innerText = "Order failed: " + err.message;
   } finally {
     btn.disabled = false;
   }
 }
 
 function renderStatusStepper(status) {
-  if (status === "Cancelled") {
-    return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
-  }
+  if (status === "Cancelled") return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
   const steps = ["Pending", "Accepted", "Packed", "Out for Delivery", "Delivered"];
   const activeIndex = steps.indexOf(status);
-
-  return `
-    <div class="tracker-steps">
-      ${steps.map((step, idx) => `
-        <span class="tracker-step ${idx <= activeIndex ? "done" : ""}">${step}</span>
-      `).join("")}
-    </div>
-  `;
+  return `<div class="tracker-steps">${steps.map((s, i) => `<span class="tracker-step ${i <= activeIndex ? "done" : ""}">${s}</span>`).join("")}</div>`;
 }
 
 function selectOrderStatusFilter(status) {
@@ -2356,72 +1604,29 @@ function selectOrderStatusFilter(status) {
 function renderOrderStatusFilterBar() {
   const bar = document.getElementById("orderStatusFilterBar");
   const statuses = ["All", "Pending", "Accepted", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
-  bar.innerHTML = statuses.map(st => `
-    <button class="${selectedOrderStatusFilter === st ? "" : "ghost-pill"}" onclick="selectOrderStatusFilter('${escapeHTML(st)}')">
-      ${escapeHTML(st)}
-    </button>
-  `).join("");
-}
-
-async function cancelCustomerOrder(orderId) {
-  if (!currentUser) return;
-  const order = customerOrders.find(o => String(o.id) === String(orderId));
-  if (!order) return;
-
-  if (!["Pending", "Accepted"].includes(order.status)) {
-    alert("Yeh order ab cancel nahi kiya ja sakta.");
-    return;
-  }
-
-  if (!confirm(`Kya aap Order ${orderId} cancel karna chahte hain?`)) return;
-
-  try {
-    await window.firebaseCancelCustomerOrder(orderId, currentUser.uid);
-    alert("Order cancel ho gaya hai aur stock wapas add kar diya gaya hai.");
-    await window.loadFirebaseProducts();
-  } catch (error) {
-    alert("Order cancel nahi ho paya: " + error.message);
-  }
+  bar.innerHTML = statuses.map(st => `<button class="${selectedOrderStatusFilter === st ? "" : "ghost-pill"}" onclick="selectOrderStatusFilter('${escapeHTML(st)}')">${escapeHTML(st)}</button>`).join("");
 }
 
 function renderCustomerOrdersList() {
   const listEl = document.getElementById("customerOrdersList");
-  const filtered = selectedOrderStatusFilter === "All"
-    ? customerOrders
-    : customerOrders.filter(o => o.status === selectedOrderStatusFilter);
-
+  const filtered = selectedOrderStatusFilter === "All" ? customerOrders : customerOrders.filter(o => o.status === selectedOrderStatusFilter);
   if (!filtered.length) {
-    listEl.innerText = selectedOrderStatusFilter === "All"
-      ? "Aapne abhi tak koi order place nahi kiya hai."
-      : `"${selectedOrderStatusFilter}" status mein koi order nahi hai.`;
+    listEl.innerText = "Koi order nahi mila.";
     return;
   }
-
   listEl.innerHTML = filtered.map(o => {
-    const itemsHtml = (o.items || [])
-      .map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} &mdash; ${formatPrice(i.price * i.qty)}</li>`)
-      .join("");
-    const delCharge = Number(o.deliveryCharge || 0);
-    const canCancel = ["Pending", "Accepted"].includes(o.status);
-    const cancelledText = o.status === "Cancelled" && o.cancelledAt
-      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
-      : "";
-    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
-
+    const itemsHtml = (o.items || []).map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} &mdash; ${formatPrice(i.price * i.qty)}</li>`).join("");
     return `
       <div class="panel" style="background:#f9fcf9;">
         <h3>Order ID: ${escapeHTML(o.id)}</h3>
         <p class="small">Date: ${escapeHTML(o.date || "")}</p>
         ${renderStatusStepper(o.status)}
-        <p><b>Current Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
-        ${cancelledText}
-        <p><b>Delivery Address:</b> ${escapeHTML(o.address)}${pinPart}</p>
-        ${renderOrderMapLinkHTML(o, "Track Location on Google Maps")}
+        <p><b>Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
+        <p><b>Address:</b> ${escapeHTML(o.address)}</p>
+        ${renderOrderMapLinkHTML(o)}
         <ul>${itemsHtml}</ul>
-        <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
-        <p><b>Total Paid:</b> ${formatPrice(o.total)} (${escapeHTML(o.payment || "Cash on Delivery")})</p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Download PDF / Print Bill</button>
-        ${canCancel ? `<button class="danger" onclick="cancelCustomerOrder('${escapeHTML(o.id)}')">Cancel Order</button>` : ""}
+        <p><b>Total:</b> ${formatPrice(o.total)}</p>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">View PDF Bill</button>
       </div>
     `;
   }).join("");
@@ -2429,29 +1634,16 @@ function renderCustomerOrdersList() {
 
 function startCustomerOrdersLive() {
   if (!currentUser) return;
-  const listEl = document.getElementById("customerOrdersList");
-  listEl.innerText = "Loading your orders...";
-
-  if (typeof unsubscribeCustomerOrders === "function") {
-    unsubscribeCustomerOrders();
-  }
-
+  if (typeof unsubscribeCustomerOrders === "function") unsubscribeCustomerOrders();
   if (window.firebaseSubscribeCustomerOrders) {
-    unsubscribeCustomerOrders = window.firebaseSubscribeCustomerOrders(
-      currentUser.uid,
-      (list) => {
-        customerOrders = list;
-        renderCustomerOrdersList();
-      },
-      (error) => {
-        listEl.innerText = "Orders load nahi ho paye: " + error.message;
-      }
-    );
+    unsubscribeCustomerOrders = window.firebaseSubscribeCustomerOrders(currentUser.uid, (list) => {
+      customerOrders = list;
+      renderCustomerOrdersList();
+    });
   }
 }
 
-async function refreshCustomerOrders() {
-  if (!currentUser) return;
+function refreshCustomerOrders() {
   startCustomerOrdersLive();
 }
 
@@ -2459,172 +1651,93 @@ async function handleTrackOrder() {
   const orderId = document.getElementById("trackOrderId").value.trim();
   const mobile = document.getElementById("trackMobile").value.trim();
   const resultEl = document.getElementById("trackResult");
-
   if (!orderId || !/^[6-9][0-9]{9}$/.test(mobile)) {
     resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Sahi Order ID aur 10-digit mobile number daalein.</p>`;
     return;
   }
-
-  resultEl.innerHTML = `<p class="small">Status check ho raha hai...</p>`;
-
-  try {
-    const order = await window.firebaseGetOrderForTracking(orderId, mobile);
-    trackedOrder = order;
-    if (!order) {
-      resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Is Order ID aur mobile number ke saath koi order nahi mila.</p>`;
-      return;
-    }
-
-    const itemsHtml = (order.items || [])
-      .map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} (${formatPrice(i.price * i.qty)})</li>`)
-      .join("");
-    const delCharge = Number(order.deliveryCharge || 0);
-    const cancelledText = order.status === "Cancelled" && order.cancelledAt
-      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(order.cancelledAt))}</p>`
-      : "";
-    const pinPart = order.pincode ? ` (Pin: <b>${escapeHTML(order.pincode)}</b>)` : "";
-
-    resultEl.innerHTML = `
-      <div class="panel" style="background:#f9fcf9;">
-        <h3>Order ID: ${escapeHTML(order.id)}</h3>
-        <p class="small">Date: ${escapeHTML(order.date || "")}</p>
-        ${renderStatusStepper(order.status)}
-        <p><b>Status:</b> <span class="badge ${order.status === "Cancelled" ? "cancelled" : order.status === "Delivered" ? "delivered" : ""}">${escapeHTML(order.status)}</span></p>
-        ${cancelledText}
-        <p><b>Delivery Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
-        ${renderOrderMapLinkHTML(order, "Track Delivery Location on Google Maps")}
-        <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
-        <p><b>Total:</b> ${formatPrice(order.total)} (${escapeHTML(order.payment || "Cash on Delivery")})</p>
-        <p><b>Items:</b></p>
-        <ul>${itemsHtml}</ul>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Download PDF / Print Bill</button>
-      </div>
-    `;
-  } catch (error) {
-    resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Error: ${escapeHTML(error.message)}</p>`;
+  const order = await window.firebaseGetOrderForTracking(orderId, mobile);
+  trackedOrder = order;
+  if (!order) {
+    resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Order nahi mila.</p>`;
+    return;
   }
+  const itemsHtml = (order.items || []).map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} (${formatPrice(i.price * i.qty)})</li>`).join("");
+  resultEl.innerHTML = `
+    <div class="panel" style="background:#f9fcf9;">
+      <h3>Order ID: ${escapeHTML(order.id)}</h3>
+      ${renderStatusStepper(order.status)}
+      <p><b>Status:</b> <span class="badge">${escapeHTML(order.status)}</span></p>
+      <p><b>Address:</b> ${escapeHTML(order.address || "")}</p>
+      ${renderOrderMapLinkHTML(order)}
+      <ul>${itemsHtml}</ul>
+      <p><b>Total:</b> ${formatPrice(order.total)}</p>
+      <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">View PDF Bill</button>
+    </div>
+  `;
+}
+
+function renderAdminSalesStats() {
+  const container = document.getElementById("adminSalesStats");
+  if (!container) return;
+  const activeOrders = adminOrders.filter(o => o.status !== "Cancelled");
+  const totalRevenue = activeOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const deliveredCount = adminOrders.filter(o => o.status === "Delivered").length;
+  container.innerHTML = `
+    <div class="stat-card"><div class="stat-label">Net Order Value</div><div class="stat-value">${formatPrice(totalRevenue)}</div></div>
+    <div class="stat-card"><div class="stat-label">Delivered Orders</div><div class="stat-value">${deliveredCount}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-value">${products.length}</div></div>
+  `;
 }
 
 async function saveProduct() {
   if (!currentUser || !currentUser.isAdmin) return;
-
   const name = document.getElementById("productName").value.trim();
-  const category = (document.getElementById("productCategory").value || "General").trim();
-  const priceRaw = document.getElementById("productPrice").value;
-  const stockRaw = document.getElementById("productStock").value;
+  const category = document.getElementById("productCategory").value;
+  const price = Number(document.getElementById("productPrice").value);
+  const stock = Number(document.getElementById("productStock").value);
   const image = getEffectiveProductImage();
-  const message = document.getElementById("productMessage");
-  const button = document.getElementById("saveProductButton");
-
-  const price = Number(priceRaw);
-  const stock = Number(stockRaw);
-
-  if (!name || priceRaw === "" || stockRaw === "" || isNaN(price) || isNaN(stock) || price <= 0 || stock < 0) {
-    alert("Enter valid product details");
-    return;
-  }
-
-  button.disabled = true;
-  message.innerText = "Saving product...";
-
-  try {
-    const product = { name, category, price, stock, image, active: true };
-    if (editingId !== null) {
-      await window.firebaseSaveProduct(editingId, product);
-    } else {
-      await window.firebaseAddProduct(product);
-    }
-
-    message.innerText = "Product saved successfully!";
-    clearForm();
-    await window.loadFirebaseProducts();
-    renderAdminProducts();
-  } catch (error) {
-    message.innerText = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
+  if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) return;
+  const product = { name, category, price, stock, image, active: true };
+  if (editingId !== null) await window.firebaseSaveProduct(editingId, product);
+  else await window.firebaseAddProduct(product);
+  clearForm();
+  await window.loadFirebaseProducts();
+  renderAdminProducts();
 }
 
 function editProduct(id) {
-  if (!currentUser || !currentUser.isAdmin) return;
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
-
   editingId = id;
   document.getElementById("productName").value = p.name;
-  const catSelect = document.getElementById("productCategory");
-  const existingCat = p.category || "General";
-  if (![...catSelect.options].some(opt => opt.value === existingCat)) {
-    const opt = document.createElement("option");
-    opt.value = existingCat;
-    opt.textContent = existingCat;
-    catSelect.appendChild(opt);
-  }
-  catSelect.value = existingCat;
+  document.getElementById("productCategory").value = p.category || "General";
   document.getElementById("productPrice").value = p.price;
   document.getElementById("productStock").value = p.stock;
-  const existingImg = p.image || "";
-  if (existingImg.startsWith("data:image/")) {
-    uploadedProductImageData = existingImg;
-    document.getElementById("productImage").value = "";
-    document.getElementById("productImage").placeholder = `Existing uploaded photo (~${Math.round(existingImg.length / 1024)} KB) — ya naya URL daalein`;
-  } else {
-    uploadedProductImageData = "";
-    document.getElementById("productImage").value = existingImg;
-    document.getElementById("productImage").placeholder = "Ya Product Image URL paste karein (optional)";
-  }
-  const fileInput = document.getElementById("productImageFile");
-  if (fileInput) fileInput.value = "";
-  setImagePreview(existingImg);
-  document.getElementById("productMessage").innerText = "Editing: " + p.name;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("productImage").value = p.image && !p.image.startsWith("data:") ? p.image : "";
+  uploadedProductImageData = p.image && p.image.startsWith("data:") ? p.image : "";
+  setImagePreview(p.image || "");
 }
 
 async function deleteProduct(id) {
-  if (!currentUser || !currentUser.isAdmin) return;
   if (!confirm("Delete this product?")) return;
-
-  try {
-    await window.firebaseDeleteProduct(id);
-    if (String(editingId) === String(id)) clearForm();
-    delete cart[id];
-    saveCart();
-    await window.loadFirebaseProducts();
-    renderAdminProducts();
-    renderProducts();
-    updateCartCount();
-  } catch (error) {
-    alert("Delete failed: " + error.message);
-  }
+  await window.firebaseDeleteProduct(id);
+  await window.loadFirebaseProducts();
+  renderAdminProducts();
 }
 
 function clearForm() {
   editingId = null;
   uploadedProductImageData = "";
-  ["productName", "productPrice", "productStock", "productImage"].forEach(id => {
-    document.getElementById(id).value = "";
-  });
-  document.getElementById("productImage").placeholder = "Ya Product Image URL paste karein (optional)";
-  const fileInput = document.getElementById("productImageFile");
-  if (fileInput) fileInput.value = "";
+  ["productName", "productPrice", "productStock", "productImage"].forEach(id => { document.getElementById(id).value = ""; });
   setImagePreview("");
-  document.getElementById("productCategory").value = "General";
-  document.getElementById("productMessage").innerText = "";
 }
 
 function renderAdminProducts() {
   if (!currentUser || !currentUser.isAdmin) return;
-  if (!products.length) {
-    document.getElementById("adminProducts").innerText = "No products";
-    return;
-  }
-
   document.getElementById("adminProducts").innerHTML = products.map(p => `
     <div class="panel">
-      <b>${escapeHTML(p.name)}</b> <span class="cat-tag">${escapeHTML(p.category || "General")}</span> &mdash; ${formatPrice(p.price)} &mdash; Stock: ${Number(p.stock)}
-      <br>
-      <button onclick="editProduct('${escapeHTML(p.id)}')">Edit</button>
+      <b>${escapeHTML(p.name)}</b> &mdash; ${formatPrice(p.price)} &mdash; Stock: ${Number(p.stock)}
+      <br><button onclick="editProduct('${escapeHTML(p.id)}')">Edit</button>
       <button class="danger" onclick="deleteProduct('${escapeHTML(p.id)}')">Delete</button>
     </div>
   `).join("");
@@ -2632,87 +1745,44 @@ function renderAdminProducts() {
 
 function startAdminOrdersLive() {
   if (!currentUser || !currentUser.isAdmin) return;
-  document.getElementById("adminOrders").innerText = "Loading orders...";
-
-  if (typeof unsubscribeAdminOrders === "function") {
-    unsubscribeAdminOrders();
-  }
-
+  if (typeof unsubscribeAdminOrders === "function") unsubscribeAdminOrders();
   if (window.firebaseSubscribeAllOrders) {
-    unsubscribeAdminOrders = window.firebaseSubscribeAllOrders(
-      (list) => {
-        adminOrders = list;
-        renderAdminSalesStats();
-        renderAdminOrders();
-      },
-      (error) => {
-        document.getElementById("adminOrders").innerText = "Failed to load orders: " + error.message;
-      }
-    );
+    unsubscribeAdminOrders = window.firebaseSubscribeAllOrders((list) => {
+      adminOrders = list;
+      renderAdminSalesStats();
+      renderAdminOrders();
+    });
   }
 }
 
-async function refreshAdminOrders() {
-  if (!currentUser || !currentUser.isAdmin) return;
+function refreshAdminOrders() {
   startAdminOrdersLive();
 }
 
 function renderAdminOrders() {
   if (!currentUser || !currentUser.isAdmin) return;
-  if (!adminOrders.length) {
-    document.getElementById("adminOrders").innerText = "No orders received yet";
-    return;
-  }
-
   const statuses = ["Pending", "Accepted", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
-
   document.getElementById("adminOrders").innerHTML = adminOrders.map(o => {
     const itemText = (o.items || []).map(i => `${escapeHTML(i.name)} &times; ${Number(i.qty)}`).join("<br>");
     const options = statuses.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("");
-    const delCharge = Number(o.deliveryCharge || 0);
-    const cancelledText = o.status === "Cancelled" && o.cancelledAt
-      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
-      : "";
-    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
-
     return `
       <div class="panel">
         <h3>Order: ${escapeHTML(o.id)}</h3>
-        <p>Customer: ${escapeHTML(o.name)} ${o.userEmail ? `(${escapeHTML(o.userEmail)})` : "(Guest)"}</p>
-        <p>Mobile: ${escapeHTML(o.mobile)}</p>
-        <p>Address: ${escapeHTML(o.address)}${pinPart}${o.distanceKm != null ? ` &mdash; <b>Distance:</b> ${escapeHTML(o.distanceKm)} km` : ""}</p>
-        ${renderOrderMapLinkHTML(o, "Navigate Delivery in Google Maps")}
+        <p>Customer: ${escapeHTML(o.name)} (${escapeHTML(o.mobile)})</p>
+        <p>Address: ${escapeHTML(o.address)}</p>
+        ${renderOrderMapLinkHTML(o)}
         <p>Products:<br>${itemText}</p>
-        <p>Delivery Charge: ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
         <p>Total: ${formatPrice(o.total)}</p>
-        <p>Payment: ${escapeHTML(o.payment || "Cash on Delivery")}</p>
-        <p>Date: ${escapeHTML(o.date || "")}</p>
-        ${cancelledText}
-        <label>Update Status:</label>
         <select onchange="updateOrderStatus('${escapeHTML(o.id)}', this.value)">${options}</select>
-        <p>Current status: <b>${escapeHTML(o.status)}</b></p>
-        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Download PDF / Print Bill</button>
+        <p>Status: <b>${escapeHTML(o.status)}</b></p>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">View PDF Bill</button>
       </div>
     `;
   }).join("");
 }
 
 async function updateOrderStatus(id, status) {
-  if (!currentUser || !currentUser.isAdmin) return;
-  try {
-    await window.firebaseUpdateOrderStatus(id, status);
-    const order = adminOrders.find(o => String(o.id) === String(id));
-    if (order) order.status = status;
-    renderAdminSalesStats();
-  } catch (error) {
-    alert("Failed to update status: " + error.message);
-  }
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
+  await window.firebaseUpdateOrderStatus(id, status);
 }
 
 window.setProductsFromFirebase = function(firebaseProducts) {
@@ -2759,212 +1829,73 @@ async function getUserRoleProfile(user) {
   const userSnap = await getDoc(doc(db, "users", user.uid));
   const data = userSnap.exists() ? userSnap.data() : {};
   const role = String(data.role || "customer").trim().toLowerCase();
-  return {
-    uid: user.uid,
-    email: user.email,
-    name: data.name || "",
-    mobile: data.mobile || "",
-    address: data.address || "",
-    pincode: data.pincode || "",
-    role,
-    isAdmin: role === "admin"
-  };
+  return { uid: user.uid, email: user.email, name: data.name || "", mobile: data.mobile || "", address: data.address || "", role, isAdmin: role === "admin" };
 }
 
-window.firebaseLoginWithRole = async function(email, password) {
+window.firebaseLoginWithRole = async (email, password) => {
   const cred = await signInWithEmailAndPassword(auth, email, password);
   return await getUserRoleProfile(cred.user);
 };
-
 window.firebaseLogout = () => signOut(auth);
-
-window.firebaseCustomerSignup = async function(email, password, name, mobile) {
+window.firebaseCustomerSignup = async (email, password, name, mobile) => {
   const cred = await createUserWithEmailAndPassword(auth, email, password);
-  await setDoc(doc(db, "users", cred.user.uid), {
-    name,
-    mobile,
-    address: "",
-    pincode: "",
-    email,
-    role: "customer",
-    createdAt: new Date().toISOString()
-  });
+  await setDoc(doc(db, "users", cred.user.uid), { name, mobile, address: "", email, role: "customer", createdAt: new Date().toISOString() });
   return await getUserRoleProfile(cred.user);
 };
-
-window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address, pincode }) {
-  await updateDoc(doc(db, "users", String(uid)), { name, mobile, address, pincode: pincode || "" });
-};
-
-window.loadFirebaseProducts = async function() {
+window.loadFirebaseProducts = async () => {
   const snap = await getDocs(collection(db, "products"));
   const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   window.setProductsFromFirebase(list);
   return list;
 };
-
 onSnapshot(collection(db, "products"), (snap) => {
-  const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  window.setProductsFromFirebase(list);
-}, (err) => {
-  console.error("Live products listener error:", err);
+  window.setProductsFromFirebase(snap.docs.map(d => ({ id: d.id, ...d.data() })));
 });
+window.firebaseAddProduct = (product) => addDoc(collection(db, "products"), product);
+window.firebaseSaveProduct = (id, product) => updateDoc(doc(db, "products", String(id)), product);
+window.firebaseDeleteProduct = (id) => deleteDoc(doc(db, "products", String(id)));
 
-window.firebaseAddProduct = async function(product) {
-  await addDoc(collection(db, "products"), product);
-};
-
-window.firebaseSaveProduct = async function(id, product) {
-  await updateDoc(doc(db, "products", String(id)), product);
-};
-
-window.firebaseDeleteProduct = async function(id) {
-  await deleteDoc(doc(db, "products", String(id)));
-};
-
-window.firebaseCreateOrder = async function({
-  name,
-  mobile,
-  address,
-  pincode,
-  areaInfo,
-  locationLat,
-  locationLng,
-  distanceKm,
-  withinRadius,
-  mapUrl,
-  userId,
-  userEmail,
-  cartSnapshot
-}) {
+window.firebaseCreateOrder = async ({ name, mobile, address, areaInfo, locationLat, locationLng, distanceKm, withinRadius, mapUrl, userId, userEmail, cartSnapshot }) => {
   const orderId = "GL" + Date.now();
   const orderRef = doc(db, "orders", orderId);
-
   return await runTransaction(db, async (transaction) => {
-    const productIds = Object.keys(cartSnapshot);
     const items = [];
     let subtotal = 0;
-
-    const productReads = [];
-    for (const pid of productIds) {
+    for (const pid of Object.keys(cartSnapshot)) {
       const pRef = doc(db, "products", String(pid));
       const pSnap = await transaction.get(pRef);
-      productReads.push({ pid, pRef, pSnap });
-    }
-
-    for (const { pid, pRef, pSnap } of productReads) {
-      if (!pSnap.exists()) {
-        throw new Error("Ek product ab available nahi hai.");
-      }
+      if (!pSnap.exists()) throw new Error("Ek product ab available nahi hai.");
       const pData = pSnap.data();
       const qty = Number(cartSnapshot[pid]);
       const currentStock = Number(pData.stock || 0);
-
-      if (qty > currentStock) {
-        throw new Error(`"${pData.name}" ka sirf ${currentStock} stock bacha hai.`);
-      }
-
+      if (qty > currentStock) throw new Error(`"${pData.name}" ka sirf ${currentStock} stock bacha hai.`);
       transaction.update(pRef, { stock: currentStock - qty });
-      items.push({
-        id: pid,
-        name: pData.name,
-        price: Number(pData.price),
-        qty
-      });
+      items.push({ id: pid, name: pData.name, price: Number(pData.price), qty });
       subtotal += Number(pData.price) * qty;
     }
-
     const deliveryCharge = calculateDeliveryCharge(subtotal);
     const total = subtotal + deliveryCharge;
-    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, areaInfo, pincode].filter(Boolean).join(", "));
-
     const orderData = {
-      id: orderId,
-      name,
-      mobile,
-      address,
-      pincode: pincode || "",
-      areaInfo: areaInfo || "",
-      locationLat: locationLat ?? null,
-      locationLng: locationLng ?? null,
-      distanceKm: distanceKm ?? null,
-      withinRadius: withinRadius ?? true,
-      mapUrl: resolvedMapUrl,
-      userId: userId || null,
-      userEmail: userEmail || null,
-      items,
-      subtotal,
-      deliveryCharge,
-      total,
-      payment: "Cash on Delivery",
-      status: "Pending",
-      createdAt: Date.now(),
+      id: orderId, name, mobile, address, areaInfo: areaInfo || "",
+      locationLat: locationLat ?? null, locationLng: locationLng ?? null, distanceKm: distanceKm ?? null,
+      withinRadius: withinRadius ?? true, mapUrl: mapUrl || buildGoogleMapsSearchUrl(address),
+      userId: userId || null, userEmail: userEmail || null, items, subtotal, deliveryCharge, total,
+      payment: "Cash on Delivery", status: "Pending", createdAt: Date.now(),
       date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
     };
-
     transaction.set(orderRef, orderData);
     return orderData;
   });
 };
 
-window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
+window.firebaseSubscribeCustomerOrders = (uid, onData) => {
   const q = query(collection(db, "orders"), where("userId", "==", uid));
-  return onSnapshot(
-    q,
-    (snap) => {
-      const list = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      onData(list);
-    },
-    (err) => {
-      if (onError) onError(err);
-    }
-  );
-};
-
-window.firebaseCancelCustomerOrder = async function(orderId, uid) {
-  const orderRef = doc(db, "orders", String(orderId));
-
-  return await runTransaction(db, async (transaction) => {
-    const orderSnap = await transaction.get(orderRef);
-    if (!orderSnap.exists()) {
-      throw new Error("Order nahi mila.");
-    }
-
-    const orderData = orderSnap.data();
-    if (orderData.userId !== uid) {
-      throw new Error("Aapko is order ko cancel karne ki permission nahi hai.");
-    }
-
-    if (!["Pending", "Accepted"].includes(orderData.status)) {
-      throw new Error(`"${orderData.status}" status wale order ko cancel nahi kiya ja sakta.`);
-    }
-
-    const items = orderData.items || [];
-    const productReads = [];
-    for (const item of items) {
-      if (!item.id) continue;
-      const pRef = doc(db, "products", String(item.id));
-      const pSnap = await transaction.get(pRef);
-      productReads.push({ pRef, pSnap, qty: Number(item.qty || 0) });
-    }
-
-    for (const { pRef, pSnap, qty } of productReads) {
-      if (pSnap.exists() && qty > 0) {
-        const currentStock = Number(pSnap.data().stock || 0);
-        transaction.update(pRef, { stock: currentStock + qty });
-      }
-    }
-
-    transaction.update(orderRef, {
-      status: "Cancelled",
-      cancelledAt: Date.now()
-    });
+  return onSnapshot(q, (snap) => {
+    onData(snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
   });
 };
 
-window.firebaseGetOrderForTracking = async function(orderId, mobile) {
+window.firebaseGetOrderForTracking = async (orderId, mobile) => {
   const snap = await getDoc(doc(db, "orders", orderId.trim()));
   if (!snap.exists()) return null;
   const data = snap.data();
@@ -2972,99 +1903,24 @@ window.firebaseGetOrderForTracking = async function(orderId, mobile) {
   return { id: snap.id, ...data };
 };
 
-window.firebaseSubscribeAllOrders = function(onData, onError) {
-  return onSnapshot(
-    collection(db, "orders"),
-    (snap) => {
-      const list = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      onData(list);
-    },
-    (err) => {
-      if (onError) onError(err);
-    }
-  );
-};
-
-window.firebaseUpdateOrderStatus = async function(orderId, status) {
-  const orderRef = doc(db, "orders", String(orderId));
-  await runTransaction(db, async (transaction) => {
-    const orderSnap = await transaction.get(orderRef);
-    if (!orderSnap.exists()) {
-      throw new Error("Order nahi mila.");
-    }
-    const orderData = orderSnap.data();
-    const prevStatus = orderData.status;
-    if (prevStatus === status) return;
-
-    const items = orderData.items || [];
-    const productReads = [];
-    for (const item of items) {
-      if (!item.id) continue;
-      const pRef = doc(db, "products", String(item.id));
-      const pSnap = await transaction.get(pRef);
-      productReads.push({ pRef, pSnap, qty: Number(item.qty || 0), name: item.name || "Product" });
-    }
-
-    if (status === "Cancelled" && prevStatus !== "Cancelled") {
-      for (const { pRef, pSnap, qty } of productReads) {
-        if (pSnap.exists() && qty > 0) {
-          const currentStock = Number(pSnap.data().stock || 0);
-          transaction.update(pRef, { stock: currentStock + qty });
-        }
-      }
-    } else if (prevStatus === "Cancelled" && status !== "Cancelled") {
-      for (const { pRef, pSnap, qty, name } of productReads) {
-        if (!pSnap.exists()) {
-          throw new Error(`"${name}" product ab maujood nahi hai.`);
-        }
-        const currentStock = Number(pSnap.data().stock || 0);
-        if (qty > currentStock) {
-          throw new Error(`"${name}" ka stock kam hai (${currentStock} available, ${qty} chahiye).`);
-        }
-        transaction.update(pRef, { stock: currentStock - qty });
-      }
-    }
-
-    const payload = { status };
-    if (status === "Cancelled") {
-      payload.cancelledAt = Date.now();
-    }
-    transaction.update(orderRef, payload);
+window.firebaseSubscribeAllOrders = (onData) => {
+  return onSnapshot(collection(db, "orders"), (snap) => {
+    onData(snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
   });
 };
 
-const storeSettingsRef = doc(db, "settings", "store");
-
-window.firebaseSaveStoreLocation = async function({ lat, lng, radiusKm, address }) {
-  await setDoc(storeSettingsRef, {
-    lat: Number(lat),
-    lng: Number(lng),
-    radiusKm: Number(radiusKm),
-    address: address || "",
-    updatedAt: Date.now()
-  }, { merge: true });
+window.firebaseUpdateOrderStatus = async (orderId, status) => {
+  await updateDoc(doc(db, "orders", String(orderId)), { status });
 };
 
+const storeSettingsRef = doc(db, "settings", "store");
+window.firebaseSaveStoreLocation = ({ lat, lng, radiusKm, address }) => setDoc(storeSettingsRef, { lat: Number(lat), lng: Number(lng), radiusKm: Number(radiusKm), address: address || "", updatedAt: Date.now() }, { merge: true });
 onSnapshot(storeSettingsRef, (snap) => {
-  if (snap.exists() && window.setStoreLocationFromFirebase) {
-    window.setStoreLocationFromFirebase(snap.data());
-  }
-}, (err) => {
-  console.warn("Store settings listener error:", err);
+  if (snap.exists() && window.setStoreLocationFromFirebase) window.setStoreLocationFromFirebase(snap.data());
 });
 
-window.loadFirebaseProducts().catch((err) => console.error("Initial product load error:", err));
-
-onAuthStateChanged(auth, async (user) => {
-  if (user) {
-    const profile = await getUserRoleProfile(user);
-    syncAuthUI(profile);
-  } else {
-    syncAuthUI(null);
-  }
-});
+window.loadFirebaseProducts().catch(console.error);
+onAuthStateChanged(auth, async (user) => syncAuthUI(user ? await getUserRoleProfile(user) : null));
 </script>
 
 <footer class="site-footer">
